@@ -107,6 +107,8 @@ textarea::placeholder { color: #5E6F68; }
 .n .tool { font: .74rem var(--f-mono); color: var(--accent2); margin: 10px 0 2px; }
 .n .lb { font-family: var(--f-display); font-weight: 650; font-size: .98rem; line-height: 1.2; margin: 0 0 6px; }
 .n .dt { font-size: .82rem; color: var(--muted); line-height: 1.4; margin: 0; }
+.n .nd { margin: 8px 0 0; padding-top: 7px; border-top: 1px dashed var(--line); font: .68rem/1.4 var(--f-mono); color: #B7A27A; }
+.n .nd b { color: var(--brand); font-weight: 500; }
 .n.trigger { border-color: rgba(52,192,138,.55); }
 .flow.many .n { min-width: 100px; padding: 10px 10px 12px; }
 .flow.many .n .lb { font-size: .9rem; }
@@ -223,6 +225,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
         <div class="stats" id="stats"></div>
       </div>
 
+      <p class="fine" style="margin:0 0 12px">A first-pass map from your description. Before building, I confirm every tool, account and limit with you.</p>
       <div class="card stage" id="stage">
         <span class="tag">workflow map</span>
         <div class="sweep"></div>
@@ -277,7 +280,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   </details>
 
   <footer>
-    <span>Built by Sel Ballesteros · n8n + Claude</span>
+    <span>Built and run by Sel Ballesteros</span>
     <a href="/">selballesteros.com</a>
   </footer>
 </div>
@@ -289,8 +292,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var form = $('form'), ta = $('process'), go = $('go'), scan = $('scan'), log = $('log'), bar = $('bar'), result = $('result');
   var lastProcess = '', lastTitle = '';
+  var OWNER = '';
+  try { var q = new URLSearchParams(location.search).get('owner'); if (q) { localStorage.setItem('xray_owner', q); history.replaceState(null, '', location.pathname); } OWNER = localStorage.getItem('xray_owner') || ''; } catch (e) {}
   var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
-  var SAMPLE = {"title":"Booking emails to sheet and reminders","summary":"Captures booking emails, logs guest details, sends directions and reminds the cleaner before check-in.","complexity":"medium","nodes":[{"label":"New booking email","tool":"Gmail","kind":"trigger","detail":"Detects a new booking confirmation email"},{"label":"Extract booking details","tool":"Claude","kind":"ai","detail":"Reads the email and pulls guest name and dates"},{"label":"Log booking record","tool":"Google Sheets","kind":"store","detail":"Adds the booking as a new row"},{"label":"Send guest directions","tool":"WhatsApp Business","kind":"action","detail":"Sends the directions message to the guest"},{"label":"Check day before arrival","tool":"Google Sheets","kind":"decision","detail":"Finds bookings checking in tomorrow"},{"label":"Remind cleaner","tool":"WhatsApp Business","kind":"alert","detail":"Posts a reminder in the cleaner group chat"}],"breaks":[{"node":1,"risk":"AI misreads guest name or dates from a messy email","fix":"Flag low-confidence reads for a quick human check","note":"An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."},{"node":2,"risk":"Same booking email processed twice creates duplicate rows","fix":"Match on booking reference before adding a row"},{"node":4,"risk":"Timezone mix-up sends the cleaner reminder on the wrong day","fix":"Work out check-in day in the property's own timezone"}],"checks":["Send a real booking email and compare the row","Confirm directions reach the right guest number","Confirm the reminder fires exactly one day before"]};
+  var SAMPLE = {"title": "Airbnb bookings to tracker with reminders", "summary": "Tracks Airbnb bookings from the calendar feed, flags clashes, and reminds the caretaker the day before check-in.", "complexity": "medium", "nodes": [{"label": "Airbnb calendar check", "tool": "Airbnb iCal", "kind": "trigger", "detail": "Checks the calendar feed for newly booked dates", "needs": "iCal link; dates only, no guest details"}, {"label": "Read booking email", "tool": "Gmail", "kind": "ai", "detail": "Pulls guest name and dates from Airbnb's confirmation email", "needs": ""}, {"label": "Log the booking", "tool": "Google Sheets", "kind": "store", "detail": "Adds dates, guest and source as one row", "needs": ""}, {"label": "Check for clashes", "tool": "Google Sheets", "kind": "decision", "detail": "Flags two bookings on the same night", "needs": ""}, {"label": "Send house rules", "tool": "Airbnb scheduled messages", "kind": "action", "detail": "Airbnb sends the rules to every confirmed guest", "needs": "Built into Airbnb; set once"}, {"label": "Remind caretaker", "tool": "Telegram bot", "kind": "alert", "detail": "Messages the caretaker the day before check-in", "needs": ""}], "breaks": [{"node": 1, "risk": "Email format changes and the guest name comes back empty", "fix": "Hold the row and alert you instead of saving blanks", "note": "An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."}, {"node": 3, "risk": "Calendar and email show dates in different formats", "fix": "Convert every date to one format before comparing", "note": "A product name looked identical in two systems, but one had a hidden code in front, so a rule never matched. Now I test with a real value from each system."}, {"node": 5, "risk": "Reminder fires on the wrong day around midnight", "fix": "Work out check-in day in Manila time only", "note": ""}], "checks": ["Make a test booking and compare the sheet row", "Book two guests on one night and confirm the flag", "Confirm the caretaker gets one reminder, the day before"]};
 
   ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
@@ -342,6 +347,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
       var d = el('div', 'n ' + n.kind);
       var k = el('div', 'k'); var ic = el('i', null, ICON[n.kind] || '▸'); k.appendChild(ic); k.appendChild(document.createTextNode(n.kind));
       d.appendChild(k); d.appendChild(el('div', 'tool', n.tool)); d.appendChild(el('p', 'lb', n.label)); d.appendChild(el('p', 'dt', n.detail));
+      if (n.needs) { var nd = el('p', 'nd'); nd.appendChild(el('b', null, 'Needs: ')); nd.appendChild(document.createTextNode(n.needs)); d.appendChild(nd); }
       d.appendChild(el('span', 'badge'));
       flow.appendChild(d); nodes.push(d);
     });
@@ -383,7 +389,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     var t0 = Date.now(), data = null;
     try {
       var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 70000);
-      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'xray', process: text }), signal: ctl.signal });
+      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'xray', process: text, owner: OWNER || undefined }), signal: ctl.signal });
       clearTimeout(to);
       data = await res.json();
     } catch (err) { data = { ok: false, reason: 'network' }; }
