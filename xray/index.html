@@ -296,7 +296,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var form = $('form'), ta = $('process'), go = $('go'), scan = $('scan'), log = $('log'), bar = $('bar'), result = $('result');
-  var lastProcess = '', lastTitle = '';
+  var lastProcess = '', lastTitle = '', lastRef = '';
   var OWNER = '';
   try { var q = new URLSearchParams(location.search).get('owner'); if (q) { localStorage.setItem('xray_owner', q); history.replaceState(null, '', location.pathname); } OWNER = localStorage.getItem('xray_owner') || ''; } catch (e) {}
   var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
@@ -394,17 +394,18 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     startScan();
     var t0 = Date.now(), data = null;
     try {
-      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 70000);
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 100000);
       var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'xray', process: text, owner: OWNER || undefined }), signal: ctl.signal });
       clearTimeout(to);
       data = await res.json();
     } catch (err) { data = { ok: false, reason: 'network' }; }
     var minWait = reduce ? 0 : 3500 - (Date.now() - t0); if (minWait > 0) await wait(minWait);
     stopScan(); go.disabled = false;
-    if (data && data.ok && data.blueprint) return render(data.blueprint, '');
+    if (data && data.ok && data.blueprint) { lastRef = String(data.ref || ''); return render(data.blueprint, ''); }
     if (data && (data.reason === 'not_process' || data.reason === 'too_short')) {
       ta.focus(); note(data.message || 'Describe a task your team does by hand, step by step, and the tools involved.'); return;
     }
+    lastRef = 'sample';
     render(SAMPLE, REASONS[data && data.reason] || REASONS.failed);
   });
 
@@ -413,7 +414,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     var btn = $('leadBtn'), msg = $('leadMsg');
     btn.disabled = true; msg.textContent = 'Sending…';
     try {
-      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'lead', email: $('lemail').value.trim(), name: $('lname').value.trim(), process: lastProcess || ta.value.trim(), title: lastTitle }) });
+      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'lead', email: $('lemail').value.trim(), name: $('lname').value.trim(), process: lastProcess || ta.value.trim(), title: lastTitle, ref: lastRef, owner: OWNER || undefined }) });
       var d = await res.json();
       if (d.ok) { msg.textContent = "Got it. I'll email you within a day."; btn.textContent = 'Request sent ✓'; return; }
       msg.textContent = d.reason === 'bad_email' ? 'That email looks off. Mind checking it?' : 'Could not send right now. Email me at russelleballesteros@gmail.com';
