@@ -126,10 +126,72 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .mail button:hover { opacity: .9; }
 .note { color: var(--muted); font-size: .88rem; margin-top: 40px; max-width: 62ch; }
 
+/* --- Systems dashboard (bento) --- */
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.dash { padding-block: 8px 4px; }
+.bento { list-style:none; margin:0; padding:0; display:grid; gap:14px;
+  grid-template-columns: 1.55fr 1fr 1fr;
+  grid-template-areas: "sys sys stat" "sys sys ethos" "tools tools ethos"; }
+.tile { background: var(--node); border:1px solid var(--line); border-radius:12px; padding:18px 20px; min-width:0; }
+.t-sys { grid-area:sys; padding:0; overflow:hidden; }
+.t-stat { grid-area:stat; display:flex; flex-direction:column; justify-content:center; }
+.t-ethos { grid-area:ethos; display:flex; flex-direction:column; justify-content:center; }
+.t-tools { grid-area:tools; }
+/* status board */
+.statusboard { position:relative; overflow:hidden; border-radius:12px; height:100%; padding:18px 22px; }
+.sb-scan { position:absolute; left:0; right:0; top:0; height:2px; background:var(--accent); opacity:0; }
+.sb-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:6px; }
+.sb-title { font-family:var(--f-mono); font-size:.82rem; color:var(--muted); }
+.sb-stat { font-family:var(--f-mono); font-size:.8rem; color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
+.sb-stat::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+.sb-rows { list-style:none; margin:0; padding:2px 0 0; }
+.sb-rows li { display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-family:var(--f-mono); font-size:.92rem; border-bottom:1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.sb-rows li:last-child { border-bottom:0; }
+.sb-name { color:var(--fg); }
+.sb-s { color:var(--accent); display:inline-flex; align-items:center; gap:7px; font-size:.82rem; }
+.sb-s::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+/* stats */
+.t-stat .s-n { font-family:var(--f-display); font-weight:800; font-size:2.7rem; line-height:1; color:var(--accent); }
+.t-stat .s-l { font-family:var(--f-mono); font-size:.76rem; color:var(--muted); margin-top:5px; }
+.t-stat .s-item + .s-item { margin-top:18px; }
+/* ethos */
+.t-ethos p { margin:0; font-family:var(--f-display); font-weight:600; font-size:1.3rem; line-height:1.3; color:var(--fg); }
+.t-ethos .cm { color:var(--brand); }
+.t-ethos .av { margin-top:14px; font-family:var(--f-mono); font-size:.8rem; color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
+.t-ethos .av::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+/* tools */
+.t-tools .tl-h { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
+.tool-chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.tool-chips li { font-family:var(--f-mono); font-size:.82rem; color:var(--fg); background:var(--chip); border:1px solid var(--line); border-radius:5px; padding:6px 11px; }
+/* tech marquee */
+.marquee { margin:26px 0 6px; border-block:1px solid var(--line); padding:15px 0; overflow:hidden; position:relative; }
+.marquee::before, .marquee::after { content:""; position:absolute; top:0; bottom:0; width:90px; z-index:2; pointer-events:none; }
+.marquee::before { left:0; background:linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right:0; background:linear-gradient(270deg, var(--bg), transparent); }
+.marquee .track { display:flex; gap:46px; width:max-content; animation: mq 30s linear infinite; }
+.marquee .track span { font-family:var(--f-mono); font-size:.92rem; color:var(--muted); white-space:nowrap; display:inline-flex; align-items:center; gap:10px; }
+.marquee .track span::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+@keyframes mq { to { transform: translateX(-50%); } }
+/* boot — only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-rows li { opacity:0; transform:translateY(7px); animation: sbRow .5s ease forwards; animation-delay: calc(.35s + var(--i) * .16s); }
+  .sb-s { color:var(--muted); animation: sbLive .45s ease forwards; animation-delay: calc(.5s + var(--i) * .16s); }
+  .sb-s::before { background:var(--muted); animation: sbDot .45s ease forwards; animation-delay: calc(.5s + var(--i) * .16s); }
+  .sb-stat { opacity:0; animation: sbRow .5s ease forwards; animation-delay: 1.5s; }
+  .sb-scan { animation: sbScan 1.35s ease forwards; }
+}
+@keyframes sbRow { to { opacity:1; transform:none; } }
+@keyframes sbLive { to { color:var(--accent); } }
+@keyframes sbDot { to { background:var(--accent); } }
+@keyframes sbScan { 0%{ opacity:.55; top:0; } 88%{ opacity:.55; } 100%{ opacity:0; top:100%; } }
+
 @media (max-width: 760px) {
   .case, .stack-row { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 40px 36px; }
   section { padding-block: 44px; }
+  .bento { grid-template-columns:1fr; grid-template-areas:"sys" "stat" "tools" "ethos"; }
+  .t-stat { flex-direction:row; gap:30px; }
+  .t-stat .s-item + .s-item { margin-top:0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -156,14 +218,44 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <li>Pila, Laguna, Philippines</li>
       <li>Remote, project-based</li>
       <li>4 years automating tourism operations</li>
-      <li>50+ automations in production · 15+ systems built end to end</li>
     </ul>
-    <ol class="flow" aria-label="Typical pipeline">
-      <li>Booking platform</li>
-      <li class="hl">n8n / Make</li>
-      <li>BigQuery / Sheets</li>
-      <li>Slack / Monday.com</li>
-    </ol>
+  </div>
+
+  <section class="dash" aria-label="Systems dashboard">
+    <h2 class="vh">Systems dashboard</h2>
+    <ul class="bento">
+      <li class="tile t-sys">
+        <div class="statusboard">
+          <span class="sb-scan" aria-hidden="true"></span>
+          <div class="sb-head"><span class="sb-title">~/systems — live</span><span class="sb-stat">all healthy</span></div>
+          <ul class="sb-rows">
+            <li style="--i:0"><span class="sb-name">Client Acquisition Engine</span><span class="sb-s">live</span></li>
+            <li style="--i:1"><span class="sb-name">Automation Health Watchdog</span><span class="sb-s">live · daily</span></li>
+            <li style="--i:2"><span class="sb-name">Learning Vault</span><span class="sb-s">live</span></li>
+            <li style="--i:3"><span class="sb-name">Casa B booking suite</span><span class="sb-s">live</span></li>
+            <li style="--i:4"><span class="sb-name">Estudyo event platform</span><span class="sb-s">live</span></li>
+          </ul>
+        </div>
+      </li>
+      <li class="tile t-stat">
+        <div class="s-item"><div class="s-n" data-count="50" data-suffix="+">50+</div><div class="s-l">automations in production</div></div>
+        <div class="s-item"><div class="s-n" data-count="15" data-suffix="+">15+</div><div class="s-l">systems built · a dozen live</div></div>
+      </li>
+      <li class="tile t-ethos">
+        <p>I verify the <span class="cm">data</span>, not the green checkmark.</p>
+        <span class="av">available for work</span>
+      </li>
+      <li class="tile t-tools">
+        <div class="tl-h">Tools I work with</div>
+        <ul class="tool-chips"><li>n8n</li><li>Make.com</li><li>Monday.com</li><li>Claude</li><li>OpenAI API</li><li>BigQuery</li><li>Slack</li><li>Ventrata</li></ul>
+      </li>
+    </ul>
+  </section>
+
+  <div class="marquee" aria-label="Tools and platforms I build with">
+    <div class="track" aria-hidden="true">
+      <span>n8n</span><span>Make.com</span><span>Monday.com</span><span>Claude</span><span>OpenAI API</span><span>BigQuery</span><span>Google Sheets</span><span>Slack</span><span>Ventrata</span><span>Telegram</span><span>Whisper</span><span>GitHub</span><span>n8n</span><span>Make.com</span><span>Monday.com</span><span>Claude</span><span>OpenAI API</span><span>BigQuery</span><span>Google Sheets</span><span>Slack</span><span>Ventrata</span><span>Telegram</span><span>Whisper</span><span>GitHub</span>
+    </div>
   </div>
 
   <section id="work">
@@ -573,6 +665,27 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       }, fallback);
     } catch (e) { fallback(); }
   });
+})();
+</script>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var nums = document.querySelectorAll('.s-n[data-count]');
+  if (!nums.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var el = en.target; io.unobserve(el);
+      var target = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', start = null;
+      function step(ts){ if(!start) start = ts; var p = Math.min((ts - start) / 900, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+        if (p < 1) requestAnimationFrame(step); }
+      el.textContent = '0' + suf; requestAnimationFrame(step);
+    });
+  }, { threshold: 0.5 });
+  nums.forEach(function(n){ io.observe(n); });
 })();
 </script>
 
