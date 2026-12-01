@@ -78,6 +78,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .shot { margin: 18px 0 0; }
 .shot img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; background: var(--node); }
 .shot figcaption { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); margin-top: 6px; }
+.diagram { width: 100%; height: auto; display: block; }
+.d-box { fill: var(--node); stroke: var(--line); stroke-width: 1; }
+.d-hl { fill: var(--chip); stroke: var(--accent); stroke-width: 1.5; }
+.d-t { fill: var(--fg); font-family: var(--f-mono); font-size: 12px; text-anchor: middle; }
+.d-s { fill: var(--muted); font-family: var(--f-mono); font-size: 9.5px; text-anchor: middle; }
+.d-a { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+.d-ah { fill: var(--accent); }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .plain li { margin: 0; max-width: 70ch; }
 .plain strong { font-weight: 600; }
@@ -311,9 +318,36 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
         <p><span class="label">Problem</span>Finding and qualifying prospects for my own services and events was manual, and good leads slipped past.</p>
         <p><span class="label">What I built</span>Every few hours it pulls role and lead signals from several job sources, scores each with a free keyword pass plus an LLM against a qualification rubric, drafts honest first-contact outreach, and sends only the strong ones to me on Telegram with one-tap Approve / Skip. Nothing is ever sent to a prospect without my tap.</p>
         <p class="also">Design choice: a hard human approval gate and an honesty rubric — no promised results, no invented metrics — so the engine finds and drafts, but a person always decides.</p>
-        <ol class="flow">
-          <li>Job sources</li><li>Keyword score</li><li class="hl">LLM qualify</li><li>Draft outreach</li><li>Telegram approve</li><li>Pipeline</li>
-        </ol>
+        <figure class="shot">
+          <svg class="diagram" viewBox="0 0 900 215" role="img" aria-label="Client Acquisition Engine data flow: seven feed sources merge, get scored, contract leads are qualified and drafted by Claude then sent to Telegram for human approval before entering the pipeline; full-time roles go to a job-hunt digest.">
+            <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" class="d-ah"/></marker></defs>
+            <rect class="d-box" x="8" y="62" width="150" height="56" rx="6"/>
+            <text class="d-t" x="83" y="86">7 feed sources</text>
+            <text class="d-s" x="83" y="102">OLJ · Upwork · +5</text>
+            <rect class="d-box" x="188" y="62" width="118" height="56" rx="6"/>
+            <text class="d-t" x="247" y="86">Score &amp; sort</text>
+            <text class="d-s" x="247" y="102">keyword · no AI</text>
+            <rect class="d-box" x="336" y="62" width="92" height="56" rx="6"/>
+            <text class="d-t" x="382" y="94">Contract?</text>
+            <rect class="d-box" x="458" y="62" width="140" height="56" rx="6"/>
+            <text class="d-t" x="528" y="86">Qualify + draft</text>
+            <text class="d-s" x="528" y="102">Claude · rubric</text>
+            <rect class="d-hl" x="628" y="62" width="130" height="56" rx="6"/>
+            <text class="d-t" x="693" y="86">Approve</text>
+            <text class="d-s" x="693" y="102">you · on Telegram</text>
+            <rect class="d-box" x="788" y="62" width="104" height="56" rx="6"/>
+            <text class="d-t" x="840" y="94">Pipeline</text>
+            <rect class="d-box" x="336" y="150" width="140" height="48" rx="6"/>
+            <text class="d-t" x="406" y="179">Job Hunt digest</text>
+            <path class="d-a" d="M158 90 L186 90" marker-end="url(#ah)"/>
+            <path class="d-a" d="M306 90 L334 90" marker-end="url(#ah)"/>
+            <path class="d-a" d="M428 90 L456 90" marker-end="url(#ah)"/>
+            <path class="d-a" d="M598 90 L626 90" marker-end="url(#ah)"/>
+            <path class="d-a" d="M758 90 L786 90" marker-end="url(#ah)"/>
+            <path class="d-a" d="M382 118 L382 150" marker-end="url(#ah)"/>
+          </svg>
+          <figcaption>How the engine works — nothing reaches a prospect without my tap. (My own diagram, not a screenshot.)</figcaption>
+        </figure>
       </div>
     </article>
 
