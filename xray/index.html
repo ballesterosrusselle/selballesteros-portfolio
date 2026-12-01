@@ -134,6 +134,8 @@ textarea::placeholder { color: #5E6F68; }
 .brk .rk { margin: 0 0 6px; font-weight: 600; }
 .brk .fx { margin: 0; color: #C9D6D0; font-size: .92rem; }
 .brk .fx b { color: var(--accent); font-weight: 600; }
+.brk .nt { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: rgba(123,224,185,.06); border-left: 2px solid var(--accent2); font-size: .86rem; color: #C9D6D0; }
+.brk .nt span { display: block; font: .66rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent2); margin-bottom: 3px; }
 .chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .chk li { display: flex; gap: 10px; align-items: flex-start; opacity: 0; transition: .45s; }
 .chk li.show { opacity: 1; }
@@ -288,7 +290,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   var form = $('form'), ta = $('process'), go = $('go'), scan = $('scan'), log = $('log'), bar = $('bar'), result = $('result');
   var lastProcess = '', lastTitle = '';
   var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
-  var SAMPLE = {"title":"Booking emails to sheet and reminders","summary":"Captures booking emails, logs guest details, sends directions and reminds the cleaner before check-in.","complexity":"medium","nodes":[{"label":"New booking email","tool":"Gmail","kind":"trigger","detail":"Detects a new booking confirmation email"},{"label":"Extract booking details","tool":"Claude","kind":"ai","detail":"Reads the email and pulls guest name and dates"},{"label":"Log booking record","tool":"Google Sheets","kind":"store","detail":"Adds the booking as a new row"},{"label":"Send guest directions","tool":"WhatsApp Business","kind":"action","detail":"Sends the directions message to the guest"},{"label":"Check day before arrival","tool":"Google Sheets","kind":"decision","detail":"Finds bookings checking in tomorrow"},{"label":"Remind cleaner","tool":"WhatsApp Business","kind":"alert","detail":"Posts a reminder in the cleaner group chat"}],"breaks":[{"node":1,"risk":"AI misreads guest name or dates from a messy email","fix":"Flag low-confidence reads for a quick human check"},{"node":2,"risk":"Same booking email processed twice creates duplicate rows","fix":"Match on booking reference before adding a row"},{"node":4,"risk":"Timezone mix-up sends the cleaner reminder on the wrong day","fix":"Work out check-in day in the property's own timezone"}],"checks":["Send a real booking email and compare the row","Confirm directions reach the right guest number","Confirm the reminder fires exactly one day before"]};
+  var SAMPLE = {"title":"Booking emails to sheet and reminders","summary":"Captures booking emails, logs guest details, sends directions and reminds the cleaner before check-in.","complexity":"medium","nodes":[{"label":"New booking email","tool":"Gmail","kind":"trigger","detail":"Detects a new booking confirmation email"},{"label":"Extract booking details","tool":"Claude","kind":"ai","detail":"Reads the email and pulls guest name and dates"},{"label":"Log booking record","tool":"Google Sheets","kind":"store","detail":"Adds the booking as a new row"},{"label":"Send guest directions","tool":"WhatsApp Business","kind":"action","detail":"Sends the directions message to the guest"},{"label":"Check day before arrival","tool":"Google Sheets","kind":"decision","detail":"Finds bookings checking in tomorrow"},{"label":"Remind cleaner","tool":"WhatsApp Business","kind":"alert","detail":"Posts a reminder in the cleaner group chat"}],"breaks":[{"node":1,"risk":"AI misreads guest name or dates from a messy email","fix":"Flag low-confidence reads for a quick human check","note":"An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."},{"node":2,"risk":"Same booking email processed twice creates duplicate rows","fix":"Match on booking reference before adding a row"},{"node":4,"risk":"Timezone mix-up sends the cleaner reminder on the wrong day","fix":"Work out check-in day in the property's own timezone"}],"checks":["Send a real booking email and compare the row","Confirm directions reach the right guest number","Confirm the reminder fires exactly one day before"]};
 
   ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
@@ -357,6 +359,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
       li.appendChild(el('div', 'at', '⚠ ' + (j + 1) + ' · at "' + (bp.nodes[b.node] ? bp.nodes[b.node].label : '') + '"'));
       li.appendChild(el('p', 'rk', b.risk));
       var fx = el('p', 'fx'); fx.appendChild(el('b', null, 'Fix: ')); fx.appendChild(document.createTextNode(b.fix)); li.appendChild(fx);
+      if (b.note) { var nt = el('p', 'nt'); nt.appendChild(el('span', null, 'From my production notes')); nt.appendChild(document.createTextNode(b.note)); li.appendChild(nt); }
       brk.appendChild(li); await wait(60); li.classList.add('show');
       await wait(420);
     }
