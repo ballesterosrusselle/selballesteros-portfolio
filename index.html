@@ -163,6 +163,22 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .t-tools .tl-h { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
 .tool-chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
 .tool-chips li { font-family:var(--f-mono); font-size:.82rem; color:var(--fg); background:var(--chip); border:1px solid var(--line); border-radius:5px; padding:6px 11px; }
+/* CTA buttons + magnetic */
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--f-body); font-size:.95rem; font-weight:600; text-decoration:none; padding:11px 20px; border-radius:6px; transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease; }
+.btn-primary { background:#E8A838; color:#0C110F; }
+.btn-primary:hover { opacity:.92; }
+.btn-ghost { background:transparent; color:var(--fg); border:1px solid var(--line); }
+.btn-ghost:hover { border-color:var(--accent); }
+.magnetic { will-change:transform; }
+/* FAQ */
+.faq details { border-bottom:1px solid var(--line); }
+.faq details:first-child { border-top:1px solid var(--line); }
+.faq summary { cursor:pointer; list-style:none; padding:16px 2px; font-family:var(--f-display); font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; color:var(--accent); font-family:var(--f-mono); font-size:1.35rem; line-height:1; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { margin:0 0 18px; color:var(--muted); max-width:72ch; }
 /* how I build — process timeline */
 .timeline { list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:26px; position:relative; }
 .timeline::before { content:""; position:absolute; top:17px; left:14px; right:14px; height:1px; background:var(--line); }
@@ -219,6 +235,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#hire">Hire me</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -232,6 +249,10 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <li>Remote, project-based</li>
       <li>4 years automating operations</li>
     </ul>
+    <div class="cta-row">
+      <a class="btn btn-primary magnetic" href="#contact">Hire me →</a>
+      <a class="btn btn-ghost" href="#work">See my systems</a>
+    </div>
   </div>
 
   <section class="dash" aria-label="Systems dashboard">
@@ -662,6 +683,18 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <div><h3>AI-assisted workflows</h3><p>Question-answering bots, classification and reply drafting with the guardrails operations need.</p></div>
       <div><h3>Documentation</h3><p>Plain-English write-ups of how your automations work, so non-technical staff can own them.</p></div>
     </div>
+    <div class="cta-row"><a class="btn btn-primary magnetic" href="#contact">Hire me →</a></div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Can you work with the stack we already use?</summary><p>Yes. I build in n8n, Make.com and Monday.com, and connect anything with an API or webhook — booking platforms, Slack, Google Sheets, BigQuery and more. I fit the automation to your tools, not the other way around.</p></details>
+      <details><summary>What happens when an automation breaks?</summary><p>You hear about it before anyone else notices. I validate the real data at each step instead of trusting a green checkmark, build monitoring in — a watchdog that flags missed runs, errors and stale sources — and ship changes as versions I can roll back.</p></details>
+      <details><summary>How do you handle our data and confidentiality?</summary><p>Least-privilege access, read-only wherever the job allows, and nothing identifying shown publicly — no client names or figures on this site. Specifics are shared on request, under whatever terms you need.</p></details>
+      <details><summary>Can you take over something another developer built?</summary><p>Yes, and carefully. I audit the live system and everything that depends on it before changing a thing, then fix surgically — not a rebuild from scratch unless that's genuinely the cheaper path.</p></details>
+      <details><summary>Do you only build automations, or whole systems?</summary><p>Both. From a single workflow to an end-to-end system with a web front-end, approval gates and monitoring — like the event platforms and the acquisition engine I run myself.</p></details>
+    </div>
   </section>
 
   <section id="contact" class="contact">
@@ -733,6 +766,21 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     }, { threshold: 0.3 });
     steps.forEach(function(s){ io2.observe(s); });
   }
+})();
+</script>
+
+<script>
+(function(){
+  var mm = window.matchMedia;
+  if (mm && (mm('(prefers-reduced-motion: reduce)').matches || !mm('(pointer: fine)').matches)) return;
+  var S = 0.3;
+  document.querySelectorAll('.magnetic').forEach(function(el){
+    el.addEventListener('pointermove', function(e){
+      var r = el.getBoundingClientRect();
+      el.style.transform = 'translate(' + ((e.clientX - (r.left + r.width/2)) * S) + 'px,' + ((e.clientY - (r.top + r.height/2)) * S) + 'px)';
+    });
+    el.addEventListener('pointerleave', function(){ el.style.transform = ''; });
+  });
 })();
 </script>
 
