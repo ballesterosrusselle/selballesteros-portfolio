@@ -359,9 +359,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <div class="body">
         <p><span class="label">Problem</span>I run dozens of automations. A silent failure — a stale feed, a skipped schedule — can hide for days behind a green checkmark.</p>
         <p><span class="label">What I built</span>A daily check across all my n8n and Make automations — missed schedules, 24-hour errors, stale data sources, hardcoded secrets, missing error handlers — rolled into one Telegram digest grouped by project, with the full report written to a repo each morning.</p>
-        <ol class="flow">
-          <li>Daily 08:05</li><li>Read n8n + Make</li><li class="hl">Run checks</li><li>Telegram digest</li><li>Write to repo</li>
-        </ol>
+        <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Watchdog flow: daily it reads n8n and Make, runs its checks, sends a Telegram digest and writes the full report to a repo.">
+          <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Daily</text><text class="d-s" x="60" y="56">08:05</text>
+          <rect class="d-box" x="146" y="16" width="120" height="56" rx="6"/><text class="d-t" x="206" y="40">Read n8n</text><text class="d-s" x="206" y="56">+ Make</text>
+          <rect class="d-hl" x="292" y="16" width="120" height="56" rx="6"/><text class="d-t" x="352" y="48">Run checks</text>
+          <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Telegram</text><text class="d-s" x="498" y="56">digest</text>
+          <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Write to</text><text class="d-s" x="644" y="56">repo</text>
+          <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+        </svg><figcaption>Daily health check across my whole stack. My own diagram.</figcaption></figure>
       </div>
     </article>
 
@@ -373,9 +378,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <div class="body">
         <p><span class="label">Problem</span>Useful articles and videos scrolled past and were lost by the time a decision needed them.</p>
         <p><span class="label">What I built</span>Send a link, article or video to a Telegram bot; it transcribes video audio with Whisper, has an LLM write structured study notes, commits them to a Git repo and indexes them so I can search everything I've read later.</p>
-        <ol class="flow">
-          <li>Telegram link</li><li>Transcribe</li><li class="hl">LLM notes</li><li>Commit to repo</li><li>Indexed + searchable</li>
-        </ol>
+        <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Learning Vault flow: a Telegram link is transcribed with Whisper, an LLM writes notes, they are committed to a repo and indexed for search.">
+          <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Telegram</text><text class="d-s" x="60" y="56">link</text>
+          <rect class="d-box" x="146" y="16" width="120" height="56" rx="6"/><text class="d-t" x="206" y="40">Transcribe</text><text class="d-s" x="206" y="56">Whisper</text>
+          <rect class="d-hl" x="292" y="16" width="120" height="56" rx="6"/><text class="d-t" x="352" y="48">LLM notes</text>
+          <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Commit to</text><text class="d-s" x="498" y="56">repo</text>
+          <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Indexed +</text><text class="d-s" x="644" y="56">searchable</text>
+          <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+        </svg><figcaption>Links and videos become searchable notes. My own diagram.</figcaption></figure>
       </div>
     </article>
 
@@ -388,9 +398,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
         <p><span class="label">Context</span>Reused and extended my Operation Ross platform for an 18th-birthday debut of around 130 guests.</p>
         <p><span class="label">What I built</span>Roster-aware RSVP reconciliation; an offline-capable QR check-in with an append-only lock so a check-in can't be double-entered or overwritten; a guest-message collector with a server-enforced deadline; and scheduled reminder emails that carry each household's QR pass.</p>
         <p class="also">The point: I built the check-in and message systems once for Ross, productised them, and scaled them to a larger, higher-stakes event.</p>
-        <ol class="flow">
-          <li>RSVP</li><li>Roster reconcile</li><li class="hl">QR pass email</li><li>Offline check-in</li><li>Locked live log</li>
-        </ol>
+        <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Zae debut platform flow: RSVP, roster reconciliation, QR pass emails, offline check-in, and a locked live log.">
+          <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="48">RSVP</text>
+          <rect class="d-box" x="146" y="16" width="120" height="56" rx="6"/><text class="d-t" x="206" y="40">Roster</text><text class="d-s" x="206" y="56">reconcile</text>
+          <rect class="d-hl" x="292" y="16" width="120" height="56" rx="6"/><text class="d-t" x="352" y="40">QR pass</text><text class="d-s" x="352" y="56">email</text>
+          <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Offline</text><text class="d-s" x="498" y="56">check-in</text>
+          <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Locked</text><text class="d-s" x="644" y="56">live log</text>
+          <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+        </svg><figcaption>~130-guest debut platform, reused from Operation Ross. My own diagram.</figcaption></figure>
       </div>
     </article>
 
