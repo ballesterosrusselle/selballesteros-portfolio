@@ -87,7 +87,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .case .flow { margin-top: 18px; }
 .also { color: var(--muted); font-size: .93rem; }
 .shot { margin: 18px 0 0; }
-.shot img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; background: var(--node); }
+.shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; display: block; background: var(--node); }
 .shot figcaption { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); margin-top: 6px; }
 .diagram { width: 100%; height: auto; display: block; }
 .d-box { fill: var(--node); stroke: var(--line); stroke-width: 1; }
@@ -248,7 +248,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <li class="tile t-stat"><div class="s-n">93</div><div class="s-l">n8n workflows checked (58 active), plus every Make scenario</div></li>
       <li class="tile t-stat"><div class="s-n">13</div><div class="s-l">separate checks per run</div></li>
       <li class="tile t-stat"><div class="s-n">&lt;20s</div><div class="s-l">per run, daily at 08:05</div></li>
-      <li class="tile t-stat"><div class="s-n">1</div><div class="s-l">message a day, sorted by project</div></li>
+      <li class="tile t-stat"><div class="s-n">1</div><div class="s-l">morning message, sorted by urgency</div></li>
     </ul>
   </section>
 
@@ -276,22 +276,22 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 
   <section>
     <h2>What I built</h2>
-    <p class="sec-intro">One n8n workflow with 15 nodes. It runs every morning at 08:05 Manila time and can also be run on demand.</p>
-    <figure class="shot" style="margin-bottom:28px"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Watchdog flow: daily it reads n8n and Make, runs its checks, sends a Telegram digest and writes the full report to a repo.">
+    <p class="sec-intro">Two n8n workflows. The Watchdog (16 nodes) checks everything at 08:05 Manila time and writes a full report. At 08:25 an Ops Agent reads that report, fixes the few things it is allowed to, and sends me one message.</p>
+    <figure class="shot" style="margin-bottom:28px"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Flow: daily at 08:05 the Watchdog reads n8n, Make and data feeds, runs 13 checks and writes a full report to a repo; at 08:25 the Ops Agent turns it into one morning message.">
       <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" class="d-ah"/></marker></defs>
       <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Daily</text><text class="d-s" x="60" y="56">08:05</text>
       <rect class="d-box" x="146" y="16" width="120" height="56" rx="6"/><text class="d-t" x="206" y="40">Read n8n</text><text class="d-s" x="206" y="56">+ Make + feeds</text>
       <rect class="d-hl" x="292" y="16" width="120" height="56" rx="6"/><text class="d-t" x="352" y="40">13 checks</text><text class="d-s" x="352" y="56">route by project</text>
-      <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Telegram</text><text class="d-s" x="498" y="56">sent first</text>
-      <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Full report</text><text class="d-s" x="644" y="56">to repo</text>
+      <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Full report</text><text class="d-s" x="498" y="56">to repo</text>
+      <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Ops Agent</text><text class="d-s" x="644" y="56">08:25 · 1 message</text>
       <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
     </svg><figcaption>My own diagram of the live workflow.</figcaption></figure>
-    <figure class="shot" style="margin:-8px 0 28px"><img src="/watchdog/canvas.png" width="1346" height="428" loading="lazy" alt="The Watchdog workflow in the n8n editor: a daily 08:05 schedule and a manual Run now trigger feed a Config node. Collect: Get n8n Workflows, Get Failed Executions, Get Make Scenarios. Check schedules: Find Scheduled Workflows, Get Last Runs. Report: Build Health Report, Augment Digest, Send to Telegram, Write Digest to Repo. A Freshness branch reads the newest job listing and pipeline row."><figcaption>The live workflow in my n8n editor, every node shown. Screenshot, 1 Dec 2026.</figcaption></figure>
+    <figure class="shot" style="margin:-8px 0 28px"><img src="/watchdog/canvas.png" width="1219" height="358" loading="lazy" alt="The Watchdog workflow in the n8n editor: a daily 08:05 schedule and a manual Run now trigger feed a Config node. Collect: Get n8n Workflows, Get Failed Executions, Get Make Scenarios. Check schedules: Find Scheduled Workflows, Get Last Runs. Report: Build Health Report, Augment Digest, Write Digest to Repo, and a filter that only lets Send to Telegram run if the checker itself failed. A Freshness branch reads the newest job listing and pipeline row."><figcaption>The live Watchdog in my n8n editor, every node shown. Screenshot, 1 Dec 2026.</figcaption></figure>
 
     <div class="stack-row"><h3>n8n checks</h3><p style="margin:0">Schedules that didn't fire on time · last scheduled run failed · errors in the last 24 hours · built but switched off (and edited recently) · edits saved but not published · no error handler attached · timezone not set to Manila · possible hardcoded secrets</p></div>
     <div class="stack-row"><h3>Make checks</h3><p style="margin:0">Invalid scenarios · stuck incomplete runs · active but paused · switched off but edited recently</p></div>
     <div class="stack-row"><h3>Data freshness</h3><p style="margin:0">The newest row in each key data table (job feeds, lead pipeline). If nothing new has arrived in 3 days, the feed is flagged even though every run "succeeded".</p></div>
-    <div class="stack-row"><h3>Output</h3><p style="margin:0">One Telegram message grouped by project, each group with a link to the chat where that system is maintained and a ready-to-paste fix request. The full report is written to a Git repo each morning.</p></div>
+    <div class="stack-row"><h3>Output</h3><p style="margin:0">A full report written to a Git repo every morning. The Watchdog itself stays quiet on Telegram unless it could not read n8n or Make. The Ops Agent turns the report into one morning message: what is broken now, what needs a decision, what it fixed on its own, and how many items it hid as noise (tests, drafts, things off on purpose).</p></div>
   </section>
 
   <section>
@@ -299,8 +299,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <ul class="plain" style="margin-top:24px">
       <li><strong>It says "I couldn't check" instead of passing quietly.</strong> If an API response is missing a field a check needs, that check is listed under "Checks that could not run". A missing check never shows up as all clear.</li>
       <li><strong>A missing run only counts as missed if a record could exist.</strong> Some workflows don't save successful runs, and the server only keeps so much history. In those cases it says it can't verify from history, so it doesn't raise a false alarm.</li>
-      <li><strong>Telegram goes out first, the repo write second.</strong> If GitHub is down, the morning alert still arrives.</li>
-      <li><strong>It detects, it doesn't fix.</strong> Each issue is sent to the project that owns it, where the context lives. A watchdog that edits production would be one more thing to watch.</li>
+      <li><strong>One message, sorted by urgency.</strong> An earlier version sent a long list grouped by project. I rebuilt it around what I need to do: broken now, decide, fixed. Tests, drafts and things off on purpose are only counted, never listed.</li>
+      <li><strong>Detecting and fixing are separate.</strong> The Watchdog only reads. A separate Ops Agent may fix a short, written list of safe things (add a missing error alert, retry a temporary glitch), checks each fix, rolls back if it doesn't hold, and stops all fixing for 72 hours after two failures. Everything else comes to me.</li>
       <li><strong>Silencing lives in its own settings.</strong> Intentional exceptions go in an ignore list in the watchdog's config, so quieting an alert never means editing a live workflow.</li>
     </ul>
   </section>
