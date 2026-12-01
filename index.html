@@ -163,6 +163,15 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .t-tools .tl-h { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
 .tool-chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
 .tool-chips li { font-family:var(--f-mono); font-size:.82rem; color:var(--fg); background:var(--chip); border:1px solid var(--line); border-radius:5px; padding:6px 11px; }
+/* how I build — process timeline */
+.timeline { list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:26px; position:relative; }
+.timeline::before { content:""; position:absolute; top:17px; left:14px; right:14px; height:1px; background:var(--line); }
+.tl-step { position:relative; }
+.tl-n { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--node); border:1px solid var(--line); color:var(--accent); font-family:var(--f-mono); font-size:.9rem; position:relative; z-index:1; margin-bottom:15px; }
+.tl-step.hl .tl-n { border-color:var(--brand); color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
+.tl-step h3 { margin:0 0 7px; font-size:1.05rem; }
+.tl-step.hl h3 { color:var(--brand); }
+.tl-step p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.5; }
 /* tech marquee */
 .marquee { margin:26px 0 6px; border-block:1px solid var(--line); padding:15px 0; overflow:hidden; position:relative; }
 .marquee::before, .marquee::after { content:""; position:absolute; top:0; bottom:0; width:90px; z-index:2; pointer-events:none; }
@@ -179,6 +188,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
   .sb-s::before { background:var(--muted); animation: sbDot .45s ease forwards; animation-delay: calc(.5s + var(--i) * .16s); }
   .sb-stat { opacity:0; animation: sbRow .5s ease forwards; animation-delay: 1.5s; }
   .sb-scan { animation: sbScan 1.35s ease forwards; }
+  .timeline.reveal .tl-step { opacity:0; transform:translateY(10px); }
+  .timeline.reveal .tl-step.in { opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease; }
 }
 @keyframes sbRow { to { opacity:1; transform:none; } }
 @keyframes sbLive { to { color:var(--accent); } }
@@ -192,6 +203,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
   .bento { grid-template-columns:1fr; grid-template-areas:"sys" "stat" "ethos"; }
   .t-stat { flex-direction:row; gap:30px; }
   .t-stat .s-item + .s-item { margin-top:0; }
+  .timeline { grid-template-columns:1fr; gap:22px; }
+  .timeline::before { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
@@ -253,6 +266,17 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <span>n8n</span><span>Make.com</span><span>Monday.com</span><span>Claude</span><span>OpenAI API</span><span>BigQuery</span><span>Google Sheets</span><span>Slack</span><span>Ventrata</span><span>Telegram</span><span>Whisper</span><span>GitHub</span><span>n8n</span><span>Make.com</span><span>Monday.com</span><span>Claude</span><span>OpenAI API</span><span>BigQuery</span><span>Google Sheets</span><span>Slack</span><span>Ventrata</span><span>Telegram</span><span>Whisper</span><span>GitHub</span>
     </div>
   </div>
+
+  <section class="howbuild" aria-label="How I build">
+    <h2>How I build</h2>
+    <p class="sec-intro">The same method on every system, whether it's a client's back office or my own. It's why I trust what I ship — and why I can tell you when something's actually wrong.</p>
+    <ol class="timeline">
+      <li class="tl-step"><span class="tl-n">1</span><h3>Audit</h3><p>Map the real process and the data it touches before building. Find where it actually breaks, not where it looks fine.</p></li>
+      <li class="tl-step"><span class="tl-n">2</span><h3>Build</h3><p>The fewest nodes that do the job, in n8n or Make. A human approval gate wherever a decision shouldn't be automatic.</p></li>
+      <li class="tl-step hl"><span class="tl-n">3</span><h3>Verify the data</h3><p>Check the actual values at every step, not the green checkmark. A run can report success while silently dropping records.</p></li>
+      <li class="tl-step"><span class="tl-n">4</span><h3>Monitor</h3><p>A watchdog keeps checking after launch — missed schedules, errors, stale sources — and alerts me before anyone notices.</p></li>
+    </ol>
+  </section>
 
   <section id="work">
     <h2>Selected work</h2>
@@ -644,7 +668,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <h2>Let's talk about your project</h2>
     <p class="sec-intro">Send a short note about what you want to automate and by when.</p>
     <div class="mail">
-      <code id="addr">ballesterosrusselleva@gmail.com</code>
+      <code id="addr">russelleballesteros@gmail.com</code>
       <button id="copy" type="button">Copy email</button>
     </div>
     <p class="note">Client details are withheld to respect confidentiality. Specifics are available on request.</p>
@@ -676,20 +700,39 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) return;
+
+  // count-up stats
   var nums = document.querySelectorAll('.s-n[data-count]');
-  if (!nums.length) return;
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (!en.isIntersecting) return;
-      var el = en.target; io.unobserve(el);
-      var target = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', start = null;
-      function step(ts){ if(!start) start = ts; var p = Math.min((ts - start) / 900, 1);
-        el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
-        if (p < 1) requestAnimationFrame(step); }
-      el.textContent = '0' + suf; requestAnimationFrame(step);
-    });
-  }, { threshold: 0.5 });
-  nums.forEach(function(n){ io.observe(n); });
+  if (nums.length) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target; io.unobserve(el);
+        var target = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', start = null;
+        function step(ts){ if(!start) start = ts; var p = Math.min((ts - start) / 900, 1);
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))) + suf;
+          if (p < 1) requestAnimationFrame(step); }
+        el.textContent = '0' + suf; requestAnimationFrame(step);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function(n){ io.observe(n); });
+  }
+
+  // staggered reveal of the process timeline
+  var tl = document.querySelector('.timeline');
+  if (tl) {
+    tl.classList.add('reveal');
+    var steps = [].slice.call(tl.querySelectorAll('.tl-step'));
+    var io2 = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var el = en.target; io2.unobserve(el);
+        el.style.transitionDelay = (steps.indexOf(el) * 0.12) + 's';
+        el.classList.add('in');
+      });
+    }, { threshold: 0.3 });
+    steps.forEach(function(s){ io2.observe(s); });
+  }
 })();
 </script>
 
