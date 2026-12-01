@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Automation X-ray · Sel Ballesteros</title>
+<meta name="description" content="Describe a task your team does by hand. Get a workflow map, the three places it would break, and how to prove it works. Free, 20 seconds, no sign-up.">
+<link rel="canonical" href="https://selballesteros.com/xray/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://selballesteros.com/xray/">
+<meta property="og:title" content="Automation X-ray: see your manual task as a system">
+<meta property="og:description" content="Describe a task you do by hand. Get the workflow map, where it would break, and how to prove it works. Free, 20 seconds.">
+<meta property="og:image" content="https://selballesteros.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #0B1110; --bg2: #0F1715; --panel: #121C19; --fg: #E6EEEA; --muted: #8FA199; --line: #22302B;
+  --accent: #34C08A; --accent2: #7BE0B9; --brand: #E8A838; --danger: #F0A13A; --node: #15211D;
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body);
+  padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right));
+  background-image:
+    radial-gradient(1200px 600px at 80% -10%, rgba(52,192,138,.10), transparent 60%),
+    linear-gradient(rgba(52,192,138,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52,192,138,.035) 1px, transparent 1px);
+  background-size: auto, 28px 28px, 28px 28px;
+  min-height: 100vh;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+a { color: var(--accent2); }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; gap: 12px; flex-wrap: wrap; }
+.top .name { font-family: var(--f-display); font-weight: 600; text-decoration: none; color: var(--fg); }
+.top .back { font-family: var(--f-mono); font-size: .78rem; color: var(--muted); text-decoration: none; }
+.top .back:hover { color: var(--fg); }
+
+.hero { padding: 40px 0 28px; }
+.eyebrow { font-family: var(--f-mono); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(52,192,138,.6); animation: ping 2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(52,192,138,.6); } 70% { box-shadow: 0 0 0 10px rgba(52,192,138,0); } 100% { box-shadow: 0 0 0 0 rgba(52,192,138,0); } }
+h1 { font-family: var(--f-display); font-weight: 750; font-size: clamp(2.1rem, 5.6vw, 3.9rem); line-height: 1.03; letter-spacing: -.025em; margin: 0 0 18px; max-width: 18ch; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { font-size: 1.12rem; color: #C9D6D0; max-width: 58ch; margin: 0; }
+
+.card { background: linear-gradient(180deg, var(--panel), var(--bg2)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.composer { margin: 28px 0 0; }
+.composer label { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 10px; }
+textarea { width: 100%; min-height: 132px; resize: vertical; background: #0A100E; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font: 1rem/1.55 var(--f-body); }
+textarea::placeholder { color: #5E6F68; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.chip { font: .8rem var(--f-mono); color: var(--accent2); background: rgba(52,192,138,.08); border: 1px solid rgba(52,192,138,.25); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.chip:hover { background: rgba(52,192,138,.16); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+.fine { color: var(--muted); font-size: .82rem; margin: 0; max-width: 56ch; }
+.btn { font: 600 1rem var(--f-body); color: #04140E; background: var(--accent); border: 0; border-radius: 10px; padding: 13px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 30px rgba(52,192,138,.25); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(52,192,138,.35); }
+.btn:disabled { opacity: .5; cursor: wait; transform: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
+.count { font: .74rem var(--f-mono); color: var(--muted); }
+
+/* scanning */
+.scan { margin: 26px 0 0; display: none; position: relative; overflow: hidden; }
+.scan.on { display: block; }
+.scan .beam { position: absolute; left: 0; right: 0; height: 90px; top: -90px; background: linear-gradient(180deg, transparent, rgba(52,192,138,.18), transparent); animation: beam 2.2s linear infinite; pointer-events: none; }
+@keyframes beam { to { top: 100%; } }
+.log { font: .86rem/1.9 var(--f-mono); color: #A9BBB3; margin: 0; padding: 0; list-style: none; min-height: 190px; }
+.log li { opacity: 0; transform: translateY(4px); animation: in .35s forwards; }
+.log li .ts { color: #4F625A; margin-right: 10px; }
+.log li .ok { color: var(--accent); }
+.log li.cur::after { content: "▌"; color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 4px; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes in { to { opacity: 1; transform: none; } }
+.bar { height: 3px; background: var(--line); border-radius: 3px; margin-top: 14px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .6s ease; }
+
+/* result */
+.result { display: none; margin: 30px 0 0; }
+.result.on { display: block; }
+.banner { font: .8rem var(--f-mono); color: var(--brand); border: 1px dashed rgba(232,168,56,.45); border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; display: none; }
+.rhead { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 18px; }
+.rhead h2 { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.5rem, 3.6vw, 2.2rem); line-height: 1.1; margin: 0 0 6px; letter-spacing: -.015em; }
+.rhead p { margin: 0; color: #C9D6D0; max-width: 62ch; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; }
+.stat { font: .76rem var(--f-mono); padding: 6px 10px; border-radius: 8px; background: var(--node); border: 1px solid var(--line); color: var(--muted); }
+.stat b { color: var(--fg); font-weight: 500; }
+
+.stage { position: relative; padding: 26px 18px; overflow: hidden; }
+.stage .sweep { position: absolute; top: 0; bottom: 0; width: 140px; left: -160px; background: linear-gradient(90deg, transparent, rgba(123,224,185,.22), rgba(123,224,185,.5) 50%, rgba(123,224,185,.22), transparent); filter: blur(2px); pointer-events: none; z-index: 3; opacity: 0; }
+.stage.sweeping .sweep { animation: sweep 1.6s ease-in-out forwards; }
+@keyframes sweep { 0% { left: -160px; opacity: 1; } 100% { left: calc(100% + 20px); opacity: 1; } }
+.stage .tag { position: absolute; top: 10px; right: 14px; font: .68rem var(--f-mono); letter-spacing: .1em; color: #4F625A; text-transform: uppercase; }
+.flow { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 8px 2px 14px; scroll-snap-type: x proximity; }
+.n { position: relative; flex: 1 1 0; min-width: 122px; scroll-snap-align: start; background: var(--node); border: 1px solid var(--line); border-radius: 12px; padding: 12px 12px 14px; opacity: 0; transform: translateY(10px) scale(.97); transition: opacity .45s, transform .45s, border-color .3s, box-shadow .3s; }
+.n.show { opacity: 1; transform: none; }
+.n .k { font: .66rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.n .k i { width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; font-style: normal; font-size: .72rem; background: rgba(52,192,138,.12); color: var(--accent); }
+.n .tool { font: .74rem var(--f-mono); color: var(--accent2); margin: 10px 0 2px; }
+.n .lb { font-family: var(--f-display); font-weight: 650; font-size: .98rem; line-height: 1.2; margin: 0 0 6px; }
+.n .dt { font-size: .82rem; color: var(--muted); line-height: 1.4; margin: 0; }
+.n.trigger { border-color: rgba(52,192,138,.55); }
+.n.ai .k i { background: rgba(160,140,255,.14); color: #B9A9FF; }
+.n.human .k i, .n.alert .k i { background: rgba(232,168,56,.14); color: var(--brand); }
+.n.risk { border-color: var(--danger); box-shadow: 0 0 0 1px rgba(240,161,58,.35), 0 0 26px rgba(240,161,58,.22); animation: throb 1.8s ease-in-out infinite; }
+@keyframes throb { 50% { box-shadow: 0 0 0 1px rgba(240,161,58,.6), 0 0 36px rgba(240,161,58,.35); } }
+.n .badge { position: absolute; top: -10px; right: -8px; min-width: 24px; height: 24px; border-radius: 12px; background: var(--danger); color: #1B1205; font: 700 .76rem var(--f-mono); display: grid; place-items: center; padding: 0 6px; transform: scale(0); transition: transform .35s cubic-bezier(.2,1.6,.4,1); }
+.n.risk .badge { transform: scale(1); }
+.link { flex: 0 0 26px; position: relative; align-self: center; height: 2px; background: var(--line); margin: 0 2px; overflow: hidden; opacity: 0; transition: opacity .3s; }
+.link.show { opacity: 1; background: rgba(52,192,138,.35); }
+.link::after { content: ""; position: absolute; top: -2px; left: -10px; width: 10px; height: 6px; border-radius: 3px; background: var(--accent2); box-shadow: 0 0 10px var(--accent); animation: pulse 1.4s linear infinite; }
+.link:not(.show)::after { display: none; }
+@keyframes pulse { to { left: 100%; } }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.cols h3 { font-family: var(--f-mono); font-weight: 500; font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.brk { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.brk li { border: 1px solid rgba(240,161,58,.3); background: rgba(240,161,58,.05); border-radius: 10px; padding: 12px 14px; opacity: 0; transform: translateX(-8px); transition: .45s; }
+.brk li.show { opacity: 1; transform: none; }
+.brk .at { font: .72rem var(--f-mono); color: var(--danger); margin-bottom: 4px; }
+.brk .rk { margin: 0 0 6px; font-weight: 600; }
+.brk .fx { margin: 0; color: #C9D6D0; font-size: .92rem; }
+.brk .fx b { color: var(--accent); font-weight: 600; }
+.chk { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.chk li { display: flex; gap: 10px; align-items: flex-start; opacity: 0; transition: .45s; }
+.chk li.show { opacity: 1; }
+.chk li::before { content: "✓"; flex: 0 0 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: rgba(52,192,138,.14); color: var(--accent); font-size: .8rem; margin-top: 1px; }
+.ethos { margin-top: 14px; font: .76rem var(--f-mono); color: #5E6F68; }
+
+.cta { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; border-color: rgba(52,192,138,.35); background: radial-gradient(600px 200px at 0% 0%, rgba(52,192,138,.12), transparent 70%), linear-gradient(180deg, var(--panel), var(--bg2)); }
+.cta h3 { font-family: var(--f-display); font-size: 1.45rem; font-weight: 700; margin: 0 0 8px; line-height: 1.15; }
+.cta p { margin: 0 0 8px; color: #C9D6D0; }
+.cta ul { margin: 6px 0 0; padding-left: 18px; color: #C9D6D0; font-size: .93rem; }
+.lead { display: grid; gap: 10px; }
+.lead input { width: 100%; background: #0A100E; color: var(--fg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 1rem var(--f-body); }
+.lead .btn { justify-content: center; }
+.lead .msg { font-size: .88rem; color: var(--accent2); min-height: 1.2em; margin: 0; }
+.after { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+.how { margin: 56px 0 30px; }
+.how summary { cursor: pointer; font: .8rem var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.how .pipe { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 16px 0 10px; padding: 0; list-style: none; font: .76rem var(--f-mono); }
+.how .pipe li { background: var(--node); border: 1px solid var(--line); padding: 6px 10px; border-radius: 6px; margin-right: 24px; position: relative; }
+.how .pipe li:not(:last-child)::after { content: "→"; position: absolute; right: -18px; color: var(--accent); }
+.how p { color: var(--muted); font-size: .92rem; max-width: 70ch; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 760px) {
+  .flow { flex-direction: column; overflow: visible; }
+  .n { flex: 0 0 auto; }
+  .link { flex: 0 0 26px; width: 2px; height: 26px; align-self: flex-start; margin: 2px 0 2px 28px; }
+  .link::after { top: -10px; left: -2px; width: 6px; height: 10px; animation-name: pulsev; }
+  @keyframes pulsev { to { top: 100%; } }
+  .stage .sweep { left: 0; right: 0; width: auto; height: 120px; top: -140px; background: linear-gradient(180deg, transparent, rgba(123,224,185,.3), transparent); }
+  .stage.sweeping .sweep { animation-name: sweepv; }
+  @keyframes sweepv { 0% { top: -140px; opacity: 1; } 100% { top: 100%; opacity: 1; } }
+  .cols, .cta { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .n, .brk li, .chk li, .link { opacity: 1 !important; transform: none !important; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/">Sel Ballesteros</a>
+    <a class="back" href="/">← back to portfolio</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow"><span class="dot"></span>Automation X-ray · free · live</p>
+    <h1>Describe a task you do by hand. <em>Watch it become a system.</em></h1>
+    <p class="lede">Get the workflow map, the three places it would quietly break, and how I'd prove it works with real data. About 20 seconds. No sign-up.</p>
+
+    <form class="card composer" id="form" autocomplete="off">
+      <label for="process">Your manual process, in plain words</label>
+      <textarea id="process" maxlength="1500" required placeholder="e.g. When a customer pays on our website, I copy the order into a Google Sheet, email the supplier, and message the customer on WhatsApp when it ships. Sometimes I miss one."></textarea>
+      <div class="chips" aria-label="Try an example">
+        <button type="button" class="chip" data-ex="When a guest books a room on our website, my assistant copies the booking from the email into a Google Sheet, sends the guest directions on WhatsApp, and the day before check-in reminds the cleaner in our group chat. Sometimes she copies the wrong dates.">Bookings → sheet → reminders</button>
+        <button type="button" class="chip" data-ex="Every Friday I download supplier invoices from Gmail, type each one into QuickBooks, and email our accountant a list. When an invoice is a duplicate or missing a PO number I only notice weeks later.">Invoices → QuickBooks</button>
+        <button type="button" class="chip" data-ex="Leads come in from our Facebook lead form. A sales rep checks the inbox twice a day, adds them to HubSpot, and sends a follow-up email. Some leads wait a whole day and some get two follow-ups.">Facebook leads → CRM</button>
+      </div>
+      <div class="row">
+        <p class="fine">I read what you submit so I can improve the tool. Please don't paste passwords or customer data.</p>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="count" id="count">0 / 1500</span>
+          <button class="btn" id="go" type="submit">Run the X-ray <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </form>
+
+    <div class="card scan" id="scan" aria-hidden="true">
+      <div class="beam"></div>
+      <ul class="log" id="log"></ul>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="banner" id="banner"></div>
+      <div class="rhead">
+        <div>
+          <h2 id="rtitle"></h2>
+          <p id="rsum"></p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="card stage" id="stage">
+        <span class="tag">workflow map</span>
+        <div class="sweep"></div>
+        <div class="flow" id="flow"></div>
+      </div>
+
+      <div class="cols">
+        <div class="card">
+          <h3>Where it would quietly break</h3>
+          <ul class="brk" id="brk"></ul>
+        </div>
+        <div class="card">
+          <h3>How I'd prove it works</h3>
+          <ul class="chk" id="chk"></ul>
+          <p class="ethos">I verify the real data, not the green checkmark.</p>
+        </div>
+      </div>
+
+      <div class="card cta" id="cta">
+        <div>
+          <h3>Want the full build plan?</h3>
+          <p>This map shows <b>what</b> to automate. The build plan shows <b>exactly how</b>:</p>
+          <ul>
+            <li>every step configured for your tools</li>
+            <li>the fixes for all three break points, built in</li>
+            <li>a test run with your real data before anything goes live</li>
+          </ul>
+        </div>
+        <form class="lead" id="leadForm" autocomplete="on">
+          <label class="sr" for="lname">Your name</label>
+          <input id="lname" name="name" placeholder="Your name" maxlength="80">
+          <label class="sr" for="lemail">Work email</label>
+          <input id="lemail" name="email" type="email" placeholder="Work email" maxlength="120" required>
+          <button class="btn" id="leadBtn" type="submit">Send me the build plan</button>
+          <p class="msg" id="leadMsg">I read every request and reply personally within a day.</p>
+        </form>
+      </div>
+
+      <div class="after">
+        <button class="btn ghost" id="again" type="button">X-ray another task</button>
+        <a class="btn ghost" href="/#self" style="text-decoration:none">See systems I've built</a>
+      </div>
+    </div>
+  </section>
+
+  <details class="how">
+    <summary>How this tool works</summary>
+    <ul class="pipe">
+      <li>your browser</li><li>n8n webhook</li><li>limits + safety check</li><li>Claude</li><li>validator</li><li>this page</li>
+    </ul>
+    <p>This page talks to a live n8n workflow I built and run. It checks each request against rate limits, asks Claude to map the process with strict rules (no code, no invented numbers), then validates and trims the answer before it reaches you. If you ask for the build plan, it lands in my Telegram and I reply myself. The same pattern runs the automations I build for clients: a trigger, a check, an AI step with guardrails, and a human where it matters.</p>
+  </details>
+
+  <footer>
+    <span>Built by Sel Ballesteros · n8n + Claude</span>
+    <a href="/">selballesteros.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var API = 'https://n8n.srv1799352.hstgr.cloud/webhook/xray';
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var form = $('form'), ta = $('process'), go = $('go'), scan = $('scan'), log = $('log'), bar = $('bar'), result = $('result');
+  var lastProcess = '', lastTitle = '';
+  var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
+  var SAMPLE = {"title":"Booking emails to sheet and reminders","summary":"Captures booking emails, logs guest details, sends directions and reminds the cleaner before check-in.","complexity":"medium","nodes":[{"label":"New booking email","tool":"Gmail","kind":"trigger","detail":"Detects a new booking confirmation email"},{"label":"Extract booking details","tool":"Claude","kind":"ai","detail":"Reads the email and pulls guest name and dates"},{"label":"Log booking record","tool":"Google Sheets","kind":"store","detail":"Adds the booking as a new row"},{"label":"Send guest directions","tool":"WhatsApp Business","kind":"action","detail":"Sends the directions message to the guest"},{"label":"Check day before arrival","tool":"Google Sheets","kind":"decision","detail":"Finds bookings checking in tomorrow"},{"label":"Remind cleaner","tool":"WhatsApp Business","kind":"alert","detail":"Posts a reminder in the cleaner group chat"}],"breaks":[{"node":1,"risk":"AI misreads guest name or dates from a messy email","fix":"Flag low-confidence reads for a quick human check"},{"node":2,"risk":"Same booking email processed twice creates duplicate rows","fix":"Match on booking reference before adding a row"},{"node":4,"risk":"Timezone mix-up sends the cleaner reminder on the wrong day","fix":"Work out check-in day in the property's own timezone"}],"checks":["Send a real booking email and compare the row","Confirm directions reach the right guest number","Confirm the reminder fires exactly one day before"]};
+
+  ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+    c.addEventListener('click', function () { ta.value = c.getAttribute('data-ex'); ta.dispatchEvent(new Event('input')); ta.focus(); });
+  });
+
+  var STEPS = ['reading your process', 'finding the trigger', 'mapping the tools involved', 'tracing data between steps', 'stress-testing: duplicates, timezones, empty runs', 'checking where a person should approve', 'drafting how to prove it works', 'drawing the map'];
+  var timer = null;
+  function stamp(t) { var s = (t / 1000).toFixed(1); return (s.length < 4 ? '0' + s : s) + 's'; }
+  function startScan() {
+    log.innerHTML = ''; bar.style.width = '4%'; scan.classList.add('on');
+    var t0 = Date.now(), i = 0;
+    function add() {
+      var prev = log.querySelector('.cur');
+      if (prev) { prev.classList.remove('cur'); var ok = document.createElement('span'); ok.className = 'ok'; ok.textContent = '  ✓'; prev.appendChild(ok); }
+      if (i >= STEPS.length) return;
+      var li = document.createElement('li'); li.className = 'cur';
+      var ts = document.createElement('span'); ts.className = 'ts'; ts.textContent = stamp(Date.now() - t0);
+      li.appendChild(ts); li.appendChild(document.createTextNode('› ' + STEPS[i]));
+      log.appendChild(li); i++;
+      bar.style.width = Math.min(92, 6 + i * 11) + '%';
+      timer = setTimeout(add, i < STEPS.length ? 1600 + Math.random() * 700 : 999999);
+    }
+    add();
+    scan.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  }
+  function stopScan() { clearTimeout(timer); bar.style.width = '100%'; setTimeout(function () { scan.classList.remove('on'); }, 350); }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+
+  async function render(bp, note) {
+    lastTitle = bp.title || '';
+    $('banner').style.display = note ? 'block' : 'none'; $('banner').textContent = note || '';
+    $('rtitle').textContent = bp.title; $('rsum').textContent = bp.summary;
+    var tools = {}; bp.nodes.forEach(function (n) { tools[n.tool] = 1; });
+    var st = $('stats'); st.innerHTML = '';
+    [[bp.nodes.length, 'steps'], [Object.keys(tools).length, 'tools'], [bp.breaks.length, 'break points'], [bp.complexity, 'build']].forEach(function (p) {
+      var s = el('span', 'stat'); var b = el('b', null, String(p[0])); s.appendChild(b); s.appendChild(document.createTextNode(' ' + p[1])); st.appendChild(s);
+    });
+    var flow = $('flow'); flow.innerHTML = '';
+    var brk = $('brk'); brk.innerHTML = ''; var chk = $('chk'); chk.innerHTML = '';
+    $('stage').classList.remove('sweeping');
+    result.classList.add('on');
+    result.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    var nodes = [];
+    bp.nodes.forEach(function (n, i) {
+      if (i) flow.appendChild(el('div', 'link'));
+      var d = el('div', 'n ' + n.kind);
+      var k = el('div', 'k'); var ic = el('i', null, ICON[n.kind] || '▸'); k.appendChild(ic); k.appendChild(document.createTextNode(n.kind));
+      d.appendChild(k); d.appendChild(el('div', 'tool', n.tool)); d.appendChild(el('p', 'lb', n.label)); d.appendChild(el('p', 'dt', n.detail));
+      d.appendChild(el('span', 'badge'));
+      flow.appendChild(d); nodes.push(d);
+    });
+    await wait(250);
+    var kids = flow.children;
+    for (var i = 0; i < kids.length; i++) { kids[i].classList.add('show'); await wait(kids[i].classList.contains('link') ? 120 : 260); }
+    await wait(350);
+    $('stage').classList.add('sweeping');
+    await wait(700);
+    for (var j = 0; j < bp.breaks.length; j++) {
+      var b = bp.breaks[j], target = nodes[b.node] || nodes[0];
+      target.classList.add('risk');
+      var badge = target.querySelector('.badge'); badge.textContent = badge.textContent ? badge.textContent + ',' + (j + 1) : String(j + 1);
+      var li = el('li');
+      li.appendChild(el('div', 'at', '⚠ ' + (j + 1) + ' · at "' + (bp.nodes[b.node] ? bp.nodes[b.node].label : '') + '"'));
+      li.appendChild(el('p', 'rk', b.risk));
+      var fx = el('p', 'fx'); fx.appendChild(el('b', null, 'Fix: ')); fx.appendChild(document.createTextNode(b.fix)); li.appendChild(fx);
+      brk.appendChild(li); await wait(60); li.classList.add('show');
+      await wait(420);
+    }
+    for (var c = 0; c < bp.checks.length; c++) { var cl = el('li', null, bp.checks[c]); chk.appendChild(cl); await wait(60); cl.classList.add('show'); await wait(220); }
+  }
+
+  var REASONS = {
+    visitor_limit: "You've used today's free X-rays. Here's a real example while you wait, or ask for the build plan below.",
+    daily_limit: "The X-ray is busy today (daily limit reached). Here's a real example X-ray instead.",
+    failed: "The X-ray hiccuped. Here's a real example while you try again in a minute.",
+    network: "Couldn't reach the X-ray engine. Here's a real example X-ray instead."
+  };
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var text = ta.value.trim();
+    if (text.split(/\s+/).length < 6) { ta.focus(); ta.setCustomValidity('Add a bit more detail: what happens, in which tools, and what goes wrong.'); ta.reportValidity(); ta.setCustomValidity(''); return; }
+    lastProcess = text;
+    go.disabled = true; result.classList.remove('on'); $('leadMsg').textContent = 'I read every request and reply personally within a day.'; $('leadBtn').disabled = false;
+    startScan();
+    var t0 = Date.now(), data = null;
+    try {
+      var ctl = new AbortController(); var to = setTimeout(function () { ctl.abort(); }, 70000);
+      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'xray', process: text }), signal: ctl.signal });
+      clearTimeout(to);
+      data = await res.json();
+    } catch (err) { data = { ok: false, reason: 'network' }; }
+    var minWait = reduce ? 0 : 3500 - (Date.now() - t0); if (minWait > 0) await wait(minWait);
+    stopScan(); go.disabled = false;
+    if (data && data.ok && data.blueprint) return render(data.blueprint, '');
+    if (data && (data.reason === 'not_process' || data.reason === 'too_short')) {
+      ta.focus(); ta.setCustomValidity(data.message || 'Describe a task your team does by hand, step by step, and the tools involved.'); ta.reportValidity(); ta.setCustomValidity(''); return;
+    }
+    render(SAMPLE, REASONS[data && data.reason] || REASONS.failed);
+  });
+
+  $('leadForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = $('leadBtn'), msg = $('leadMsg');
+    btn.disabled = true; msg.textContent = 'Sending…';
+    try {
+      var res = await fetch(API, { method: 'POST', body: JSON.stringify({ action: 'lead', email: $('lemail').value.trim(), name: $('lname').value.trim(), process: lastProcess || ta.value.trim(), title: lastTitle }) });
+      var d = await res.json();
+      if (d.ok) { msg.textContent = "Got it. I'll email you within a day."; btn.textContent = 'Request sent ✓'; return; }
+      msg.textContent = d.reason === 'bad_email' ? 'That email looks off. Mind checking it?' : 'Could not send right now. Email me at russelleballesteros@gmail.com';
+    } catch (err) { msg.textContent = 'Could not send right now. Email me at russelleballesteros@gmail.com'; }
+    btn.disabled = false;
+  });
+
+  $('again').addEventListener('click', function () { result.classList.remove('on'); ta.value = ''; ta.dispatchEvent(new Event('input')); form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); ta.focus(); });
+})();
+</script>
+</body>
+</html>
