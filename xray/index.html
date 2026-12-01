@@ -108,6 +108,11 @@ textarea::placeholder { color: #5E6F68; }
 .n .lb { font-family: var(--f-display); font-weight: 650; font-size: .98rem; line-height: 1.2; margin: 0 0 6px; }
 .n .dt { font-size: .82rem; color: var(--muted); line-height: 1.4; margin: 0; }
 .n.trigger { border-color: rgba(52,192,138,.55); }
+.flow.many .n { min-width: 100px; padding: 10px 10px 12px; }
+.flow.many .n .lb { font-size: .9rem; }
+.flow.many .n .dt { font-size: .76rem; }
+.flow.many .n .tool { font-size: .68rem; }
+.flow.many .link { flex-basis: 18px; }
 .n.ai .k i { background: rgba(160,140,255,.14); color: #B9A9FF; }
 .n.human .k i, .n.alert .k i { background: rgba(232,168,56,.14); color: var(--brand); }
 .n.risk { border-color: var(--danger); box-shadow: 0 0 0 1px rgba(240,161,58,.35), 0 0 26px rgba(240,161,58,.22); animation: throb 1.8s ease-in-out infinite; }
@@ -324,7 +329,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     [[bp.nodes.length, 'steps'], [Object.keys(tools).length, 'tools'], [bp.breaks.length, 'break points'], [bp.complexity, 'build']].forEach(function (p) {
       var s = el('span', 'stat'); var b = el('b', null, String(p[0])); s.appendChild(b); s.appendChild(document.createTextNode(' ' + p[1])); st.appendChild(s);
     });
-    var flow = $('flow'); flow.innerHTML = '';
+    var flow = $('flow'); flow.innerHTML = ''; flow.classList.toggle('many', bp.nodes.length > 5);
     var brk = $('brk'); brk.innerHTML = ''; var chk = $('chk'); chk.innerHTML = '';
     $('stage').classList.remove('sweeping');
     result.classList.add('on');
