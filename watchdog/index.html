@@ -8,7 +8,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://selballesteros.com/watchdog/">
 <meta property="og:title" content="Case study: catching automations that fail without telling anyone">
-<meta property="og:description" content="A read-only daily health check across 93 n8n workflows and every Make scenario, with 13 checks and one Telegram message a day.">
+<meta property="og:description" content="A read-only daily health check across 105 n8n workflows and every Make scenario, with 13 checks and one Telegram message a day.">
 <meta property="og:image" content="https://selballesteros.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,7 +245,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 
   <section class="dash" aria-label="At a glance" style="border-bottom:0">
     <ul class="bento" style="grid-template-columns:repeat(4,1fr);grid-template-areas:none">
-      <li class="tile t-stat"><div class="s-n">93</div><div class="s-l">n8n workflows checked (58 active), plus every Make scenario</div></li>
+      <li class="tile t-stat"><div class="s-n">105</div><div class="s-l">n8n workflows checked (68 active), plus every Make scenario</div></li>
       <li class="tile t-stat"><div class="s-n">13</div><div class="s-l">separate checks per run</div></li>
       <li class="tile t-stat"><div class="s-n">&lt;20s</div><div class="s-l">per run, daily at 08:05</div></li>
       <li class="tile t-stat"><div class="s-n">1</div><div class="s-l">morning message, sorted by urgency</div></li>
@@ -312,7 +312,9 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <div class="stack-row"><h3>Broken studio scenarios</h3><p style="margin:0">It flagged an invalid Make scenario and stuck incomplete runs in my studio's booking automations, which were handed to that project to fix.</p></div>
     <div class="stack-row"><h3>A pipeline erroring 4×</h3><p style="margin:0">It caught my client-acquisition pipeline failing four times in one day before I'd noticed anything was off.</p></div>
     <div class="stack-row"><h3>A blind spot in itself</h3><p style="margin:0">A feed that returns nothing doesn't error, so I added the data-freshness check. Now a stalled job feed shows up even when every run is green.</p></div>
-    <figure class="shot" style="margin-top:28px;max-width:520px"><img src="/watchdog/digest.png" width="467" height="328" loading="lazy" alt="Telegram message: Automation Health, Dec 1 2026. 93 n8n workflows checked, 58 active. Three schedules can't be verified from run history. Estudyo section: one Make scenario with 3 stuck incomplete runs, one invalid Make scenario, with a link to the Estudyo chat and a paste-ready fix request."><figcaption>A real digest on Telegram, 1 Dec 2026 (top section shown). Note the "can't be verified" line: it says so instead of guessing.</figcaption></figure>
+    <h3 style="font-family:var(--f-display);font-size:1.15rem;margin:40px 0 6px">What lands on my phone every morning</h3>
+    <p style="max-width:64ch;margin:0 0 4px;color:var(--muted)">One message, sorted by what needs doing: broken now, decide, fixed on its own. Noise is counted, not listed.</p>
+    <figure class="shot" style="margin-top:16px;max-width:485px"><img src="/watchdog/digest.png" width="485" height="587" loading="lazy" alt="Telegram message titled Morning check (sample data): 48 workflows checked, 5 broken, 3 to decide, 3 fixed. Broken now: an order sync failing with an expired login, stuck invoice email runs, failing SMS reminders, a sales report whose schedule did not fire, and a lead form with no new rows in 4 days. Decide: two workflows switched off, one with unpublished edits. Fixed automatically: error alerts added to two workflows and one temporary glitch re-run. Hidden: 3."><figcaption>Sample data, real format: the same code that sends my live 08:25 message, run on made-up workflows so client and personal systems stay private.</figcaption></figure>
   </section>
 
   <section>
