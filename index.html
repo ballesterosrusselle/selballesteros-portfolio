@@ -85,9 +85,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .d-s { fill: var(--muted); font-family: var(--f-mono); font-size: 9.5px; text-anchor: middle; }
 .d-a { stroke: var(--accent); stroke-width: 1.4; fill: none; }
 .d-ah { fill: var(--accent); }
-@keyframes d-travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
-.d-pulse { fill: var(--accent); r: 6; stroke: var(--bg); stroke-width: 2; filter: drop-shadow(0 0 5px var(--accent)); animation: d-travel 3.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .d-pulse { display: none; } }
+.demo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--node); }
+.demo .dh { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.demo .io { margin: 0 0 12px; font-size: .95rem; }
+.demo .io:last-child { margin-bottom: 0; }
+.demo .io .k { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-right: 6px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+.demo .io .verdict { font-family: var(--f-mono); font-size: .8rem; color: var(--accent); }
+.demo blockquote { margin: 8px 0 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--bg); border-radius: 0 4px 4px 0; font-size: .92rem; color: var(--fg); }
+.demo .fine { color: var(--muted); font-size: .84rem; margin: 12px 0 0; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .plain li { margin: 0; max-width: 70ch; }
 .plain strong { font-weight: 600; }
@@ -348,10 +353,17 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
             <path class="d-a" d="M598 90 L626 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M758 90 L786 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M382 118 L382 150" marker-end="url(#ah)"/>
-            <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M72 90 L825 90')"/>
           </svg>
           <figcaption>How the engine works — nothing reaches a prospect without my tap. (My own diagram, not a screenshot.)</figcaption>
         </figure>
+        <div class="demo">
+          <p class="dh">See it decide — two real OnlineJobs.ph posts</p>
+          <div class="io"><span class="k">IN</span>"AI Automation Engineer — <b>$8/hour</b>, 40 hrs/wk, n8n required." <span class="verdict">→ 5/12 · below my $20/hr floor → skipped</span></div>
+          <div class="io"><span class="k">IN</span>"AI Automation &amp; Workflow Specialist — building <b>n8n / Make</b> workflows and AI agents for an agency." <span class="verdict">→ 8/12 → drafts, for one-tap approval:</span>
+            <blockquote>hi — saw you're building out n8n and Make workflows plus AI agents for the agency. one thing that tends to bite at that stage is a flow quietly dropping records while still reporting "success" — i build these with a data check at each step. happy to put together a short example of how i'd approach one of yours, no obligation.</blockquote>
+          </div>
+          <p class="fine">Real posts from a live search; the draft is produced by the same model and prompt the engine runs, shown as an example.</p>
+        </div>
       </div>
     </article>
 
@@ -370,8 +382,12 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Telegram</text><text class="d-s" x="498" y="56">digest</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Write to</text><text class="d-s" x="644" y="56">repo</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
-          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>Daily health check across my whole stack. My own diagram.</figcaption></figure>
+        <div class="demo">
+          <p class="dh">What lands on my phone — a real digest</p>
+          <blockquote>🩺 Automation Health — 57 n8n workflows checked<br>[Career] 💥 Errors, last 24h: Client Acquisition Engine — 4×<br>[VPS] 🔴 Built but OFF (6): …<br>⏳ Stale data sources: none</blockquote>
+          <p class="fine">A real digest from this workflow, grouped by project. A quiet day = one "all clear" line.</p>
+        </div>
       </div>
     </article>
 
@@ -390,8 +406,15 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Commit to</text><text class="d-s" x="498" y="56">repo</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Indexed +</text><text class="d-s" x="644" y="56">searchable</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
-          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>Links and videos become searchable notes. My own diagram.</figcaption></figure>
+        <div class="demo">
+          <p class="dh">Link in → committed note out</p>
+          <div class="io"><span class="k">IN</span>a Facebook video link (a creator's job-board walkthrough)</div>
+          <div class="io"><span class="k">OUT</span>a markdown note committed to my repo and indexed:
+            <blockquote><b>Summary:</b> A creator shows a self-built job aggregator for VAs — OnlineJobs.ph + LinkedIn in one filterable board that refreshes every 7 minutes, plus a browser-only application tracker.<br><b>Key takeaways:</b> · auto-deletes posts older than 7 days · filters Full/Part/Gig/Freelance · ~4,000 listings …</blockquote>
+          </div>
+          <p class="fine">A real note the vault produced — now searchable from my phone.</p>
+        </div>
       </div>
     </article>
 
@@ -411,8 +434,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Offline</text><text class="d-s" x="498" y="56">check-in</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Locked</text><text class="d-s" x="644" y="56">live log</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
-          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>~130-guest debut platform, reused from Operation Ross. My own diagram.</figcaption></figure>
+        <div class="demo">
+          <p class="dh">Door scan → instant, locked check-in</p>
+          <div class="io"><span class="k">IN</span>a guest scans their household QR at the door</div>
+          <div class="io"><span class="k">OUT</span><span class="verdict">✓ Checked in — household “B—”, 3 of 3 seated · 7:42 PM</span><br><span class="fine" style="margin-top:4px">A second scan is refused (append-only lock); runs offline and syncs when signal returns.</span></div>
+          <p class="fine">Example from the live debut platform; guest names anonymised.</p>
+        </div>
       </div>
     </article>
 
