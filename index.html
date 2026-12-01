@@ -130,8 +130,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .dash { padding-block: 8px 4px; }
 .bento { list-style:none; margin:0; padding:0; display:grid; gap:14px;
-  grid-template-columns: 1.55fr 1fr 1fr;
-  grid-template-areas: "sys sys stat" "sys sys ethos" "tools tools ethos"; }
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-areas: "sys stat" "sys ethos"; }
 .tile { background: var(--node); border:1px solid var(--line); border-radius:12px; padding:18px 20px; min-width:0; }
 .t-sys { grid-area:sys; padding:0; overflow:hidden; }
 .t-stat { grid-area:stat; display:flex; flex-direction:column; justify-content:center; }
@@ -189,7 +189,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
   .case, .stack-row { grid-template-columns: minmax(0, 1fr); }
   .hero { padding-block: 40px 36px; }
   section { padding-block: 44px; }
-  .bento { grid-template-columns:1fr; grid-template-areas:"sys" "stat" "tools" "ethos"; }
+  .bento { grid-template-columns:1fr; grid-template-areas:"sys" "stat" "ethos"; }
   .t-stat { flex-direction:row; gap:30px; }
   .t-stat .s-item + .s-item { margin-top:0; }
 }
@@ -215,9 +215,9 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <h1>I build the automations operations teams run on.</h1>
     <p class="lede">Backend and automation manager with four years of hands-on delivery in n8n, Make and Monday.com. I connect booking platforms, Slack, spreadsheets and data warehouses so that routine work runs itself and people can get answers without asking an engineer.</p>
     <ul class="facts">
-      <li>Pila, Laguna, Philippines</li>
+      <li>Laguna, Philippines</li>
       <li>Remote, project-based</li>
-      <li>4 years automating tourism operations</li>
+      <li>4 years automating operations</li>
     </ul>
   </div>
 
@@ -244,10 +244,6 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <li class="tile t-ethos">
         <p>I verify the <span class="cm">data</span>, not the green checkmark.</p>
         <span class="av">available for work</span>
-      </li>
-      <li class="tile t-tools">
-        <div class="tl-h">Tools I work with</div>
-        <ul class="tool-chips"><li>n8n</li><li>Make.com</li><li>Monday.com</li><li>Claude</li><li>OpenAI API</li><li>BigQuery</li><li>Slack</li><li>Ventrata</li></ul>
       </li>
     </ul>
   </section>
@@ -603,13 +599,21 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 
   <section id="experience">
     <h2>Experience</h2>
-    <p class="sec-intro">Four years at an international tour operator, working remotely from the Philippines with teams across operations, finance, HR and destinations.</p>
+    <p class="sec-intro">Four years at an international tour operator, working remotely from the Philippines — plus the systems I build and run for my own studio.</p>
     <div class="stack-row">
       <h3>Business Process and Automation Manager<br><span class="also">Also titled Tech Backend Manager. Tour operator, 4 years.</span></h3>
       <div>
         <p style="margin:0 0 12px">Own and maintain the company's automation layer: 50+ Make.com scenarios (many since migrated to n8n), a large library of n8n workflows, Monday.com boards and automations, and the integrations that connect the booking platform, Slack, Google Sheets and BigQuery.</p>
         <p style="margin:0 0 12px">Turn requests from non-technical teams into running systems, from month-end supplier payments for finance to offboarding flows for HR to booking investigations for operations.</p>
         <p style="margin:0">Keep live systems healthy: retry queues, read-only access patterns, change testing on copies before touching production, and documentation others can use.</p>
+      </div>
+    </div>
+    <div class="stack-row">
+      <h3>Owner, Estudyo Digital<br><span class="also">Event studio — photobooth &amp; event photography. Pila, Laguna.</span></h3>
+      <div>
+        <p style="margin:0 0 12px">Run my own studio end to end and build the systems behind it. The core is a reusable event platform: sealed digital invitations, RSVP, generated QR boarding passes, offline-capable day-of check-in and guest-message collection — reused across real events, including a ~130-guest 18th-birthday debut.</p>
+        <p style="margin:0 0 12px">Built the back office too: booking and confirmation automations (migrated from Make.com to n8n) and an internal ops backend for time-in, payroll and bookings, with scheduled backups and syncing.</p>
+        <p style="margin:0">Now packaging this into a full event-coordination service for other clients.</p>
       </div>
     </div>
   </section>
