@@ -25,7 +25,8 @@
   --fg: #15211D;
   --muted: #55645E;
   --line: #D3DBD7;
-  --accent: #0B6B5A;
+  --accent: #11805F;
+  --brand: #8E5E14;
   --chip: #E1ECE8;
   --node: #E7EDEA;
   --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
@@ -35,12 +36,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0D1412; --fg: #E6EEEA; --muted: #94A59E; --line: #25322D;
-    --accent: #5CD3B6; --chip: #172520; --node: #16221E; color-scheme: dark;
+    --accent: #34C08A; --brand: #E8A838; --chip: #172520; --node: #16221E; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0D1412; --fg: #E6EEEA; --muted: #94A59E; --line: #25322D;
-  --accent: #5CD3B6; --chip: #172520; --node: #16221E; color-scheme: dark;
+  --accent: #34C08A; --brand: #E8A838; --chip: #172520; --node: #16221E; color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -52,7 +53,7 @@ body {
   padding-block: 0;
 }
 .wrap { max-width: 1040px; margin: 0 auto; }
-a { color: var(--accent); }
+a { color: var(--brand); }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 20px; }
@@ -62,7 +63,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .top nav a:hover { color: var(--fg); }
 
 .hero { padding-block: 56px 48px; border-bottom: 1px solid var(--line); }
-.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 16px; }
 h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 4.1rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 24px; max-width: 16ch; text-wrap: balance; }
 .lede { font-size: 1.15rem; max-width: 60ch; color: var(--fg); margin: 0 0 24px; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 32px; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
@@ -100,7 +101,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .d-a { stroke: var(--accent); stroke-width: 1.4; fill: none; }
 .d-ah { fill: var(--accent); }
 .demo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--node); }
-.demo .dh { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.demo .dh { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--brand); margin: 0 0 10px; }
 .demo .io { margin: 0 0 12px; font-size: .95rem; }
 .demo .io:last-child { margin-bottom: 0; }
 .demo .io .k { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-right: 6px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
@@ -121,7 +122,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .contact { border-bottom: 0; padding-bottom: 40px; }
 .mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0 0; }
 .mail code { font-family: var(--f-mono); font-size: 1rem; background: var(--chip); padding: 8px 12px; border-radius: 4px; overflow-wrap: anywhere; user-select: all; }
-.mail button { font: inherit; font-size: .92rem; font-weight: 500; background: var(--accent); color: var(--bg); border: 0; padding: 9px 16px; border-radius: 4px; cursor: pointer; }
+.mail button { font: inherit; font-size: .92rem; font-weight: 500; background: var(--brand); color: #0C110F; border: 0; padding: 9px 16px; border-radius: 4px; cursor: pointer; }
 .mail button:hover { opacity: .9; }
 .note { color: var(--muted); font-size: .88rem; margin-top: 40px; max-width: 62ch; }
 
