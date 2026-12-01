@@ -62,6 +62,9 @@ textarea::placeholder { color: #5E6F68; }
 .chip:hover { background: rgba(52,192,138,.16); }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
 .fine { color: var(--muted); font-size: .82rem; margin: 0; max-width: 56ch; }
+.notice { display: none; margin: 4px 0 14px; padding: 12px 14px; border: 1px solid rgba(240,190,90,.45); background: rgba(240,190,90,.08); color: #f3d79a; border-radius: 10px; font-size: .92rem; line-height: 1.45; }
+.notice.on { display: block; }
+.disclaim { color: var(--muted); font-size: .78rem; line-height: 1.5; margin: 18px 0 0; max-width: 70ch; }
 .btn { font: 600 1rem var(--f-body); color: #04140E; background: var(--accent); border: 0; border-radius: 10px; padding: 13px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; transition: transform .15s, box-shadow .15s; box-shadow: 0 8px 30px rgba(52,192,138,.25); }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(52,192,138,.35); }
 .btn:disabled { opacity: .5; cursor: wait; transform: none; }
@@ -195,6 +198,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     <form class="card composer" id="form" autocomplete="off">
       <label for="process">Your manual process, in plain words</label>
       <textarea id="process" maxlength="1500" required placeholder="e.g. When a customer pays on our website, I copy the order into a Google Sheet, email the supplier, and message the customer on WhatsApp when it ships. Sometimes I miss one."></textarea>
+      <p class="notice" id="notice" role="alert"></p>
       <div class="chips" aria-label="Try an example">
         <button type="button" class="chip" data-ex="When a guest books a room on our website, my assistant copies the booking from the email into a Google Sheet, sends the guest directions on WhatsApp, and the day before check-in reminds the cleaner in our group chat. Sometimes she copies the wrong dates.">Bookings → sheet → reminders</button>
         <button type="button" class="chip" data-ex="Every Friday I download supplier invoices from Gmail, type each one into QuickBooks, and email our accountant a list. When an invoice is a duplicate or missing a PO number I only notice weeks later.">Invoices → QuickBooks</button>
@@ -225,7 +229,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
         <div class="stats" id="stats"></div>
       </div>
 
-      <p class="fine" style="margin:0 0 12px">A first-pass map from your description. Before building, I confirm every tool, account and limit with you.</p>
+      <p class="fine" style="margin:0 0 12px">An AI-generated first pass from your description, not a quote or a guarantee. Before building anything, I confirm every tool, account, cost and limit with you.</p>
       <div class="card stage" id="stage">
         <span class="tag">workflow map</span>
         <div class="sweep"></div>
@@ -279,6 +283,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     <p>This page talks to a live n8n workflow I built and run. It checks each request against rate limits, asks Claude to map the process with strict rules (no code, no invented numbers), then validates and trims the answer before it reaches you. If you ask for the build plan, it lands in my Telegram and I reply myself. The same pattern runs the automations I build for clients: a trigger, a check, an AI step with guardrails, and a human where it matters.</p>
   </details>
 
+  <p class="disclaim">Automation X-ray is a free demo. Results are AI-generated suggestions for illustration only and may be incomplete or out of date; platform features, limits and pricing change. Nothing here is a promise of results, cost or timing. Tool and brand names belong to their owners; no affiliation is implied.</p>
   <footer>
     <span>Built and run by Sel Ballesteros</span>
     <a href="/">selballesteros.com</a>
@@ -297,7 +302,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
   var SAMPLE = {"title": "Airbnb bookings to tracker with reminders", "summary": "Tracks Airbnb bookings from the calendar feed, flags clashes, and reminds the caretaker the day before check-in.", "complexity": "medium", "nodes": [{"label": "Airbnb calendar check", "tool": "Airbnb iCal", "kind": "trigger", "detail": "Checks the calendar feed for newly booked dates", "needs": "iCal link; dates only, no guest details"}, {"label": "Read booking email", "tool": "Gmail", "kind": "ai", "detail": "Pulls guest name and dates from Airbnb's confirmation email", "needs": ""}, {"label": "Log the booking", "tool": "Google Sheets", "kind": "store", "detail": "Adds dates, guest and source as one row", "needs": ""}, {"label": "Check for clashes", "tool": "Google Sheets", "kind": "decision", "detail": "Flags two bookings on the same night", "needs": ""}, {"label": "Send house rules", "tool": "Airbnb scheduled messages", "kind": "action", "detail": "Airbnb sends the rules to every confirmed guest", "needs": "Built into Airbnb; set once"}, {"label": "Remind caretaker", "tool": "Telegram bot", "kind": "alert", "detail": "Messages the caretaker the day before check-in", "needs": ""}], "breaks": [{"node": 1, "risk": "Email format changes and the guest name comes back empty", "fix": "Hold the row and alert you instead of saving blanks", "note": "An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."}, {"node": 3, "risk": "Calendar and email show dates in different formats", "fix": "Convert every date to one format before comparing", "note": "A product name looked identical in two systems, but one had a hidden code in front, so a rule never matched. Now I test with a real value from each system."}, {"node": 5, "risk": "Reminder fires on the wrong day around midnight", "fix": "Work out check-in day in Manila time only", "note": ""}], "checks": ["Make a test booking and compare the sheet row", "Book two guests on one night and confirm the flag", "Confirm the caretaker gets one reminder, the day before"]};
 
-  ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; });
+  function note(t) { var n = $('notice'); n.textContent = t || ''; n.classList.toggle('on', !!t); }
+  ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; note(''); });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
     c.addEventListener('click', function () { ta.value = c.getAttribute('data-ex'); ta.dispatchEvent(new Event('input')); ta.focus(); });
   });
@@ -382,7 +388,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     var text = ta.value.trim();
-    if (text.split(/\s+/).length < 6) { ta.focus(); ta.setCustomValidity('Add a bit more detail: what happens, in which tools, and what goes wrong.'); ta.reportValidity(); ta.setCustomValidity(''); return; }
+    note(''); if (text.split(/\s+/).length < 6) { ta.focus(); note('Add a bit more detail: what happens, in which tools, and what goes wrong.'); return; }
     lastProcess = text;
     go.disabled = true; result.classList.remove('on'); $('leadMsg').textContent = 'I read every request and reply personally within a day.'; $('leadBtn').disabled = false;
     startScan();
@@ -397,7 +403,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     stopScan(); go.disabled = false;
     if (data && data.ok && data.blueprint) return render(data.blueprint, '');
     if (data && (data.reason === 'not_process' || data.reason === 'too_short')) {
-      ta.focus(); ta.setCustomValidity(data.message || 'Describe a task your team does by hand, step by step, and the tools involved.'); ta.reportValidity(); ta.setCustomValidity(''); return;
+      ta.focus(); note(data.message || 'Describe a task your team does by hand, step by step, and the tools involved.'); return;
     }
     render(SAMPLE, REASONS[data && data.reason] || REASONS.failed);
   });
