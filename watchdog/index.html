@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Case study: Automation Health Watchdog — Sel Ballesteros</title>
+<meta name="description" content="How I built a read-only daily health check for n8n and Make that catches silent failures: missed schedules, switched-off workflows, stale feeds and pasted secrets.">
+<link rel="canonical" href="https://selballesteros.com/watchdog/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://selballesteros.com/watchdog/">
+<meta property="og:title" content="Case study: catching automations that fail without telling anyone">
+<meta property="og:description" content="A read-only daily health check across 57 n8n workflows and every Make scenario, with 13 checks and one Telegram message a day.">
+<meta property="og:image" content="https://selballesteros.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout concept: a quiet editorial column. Each project is a row with the pipeline drawn as a node chain, the one signature element. */
+:root {
+  --bg: #F2F4F2;
+  --fg: #15211D;
+  --muted: #55645E;
+  --line: #D3DBD7;
+  --accent: #11805F;
+  --brand: #8E5E14;
+  --chip: #E1ECE8;
+  --node: #E7EDEA;
+  --f-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1412; --fg: #E6EEEA; --muted: #94A59E; --line: #25322D;
+    --accent: #34C08A; --brand: #E8A838; --chip: #172520; --node: #16221E; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1412; --fg: #E6EEEA; --muted: #94A59E; --line: #25322D;
+  --accent: #34C08A; --brand: #E8A838; --chip: #172520; --node: #16221E; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: var(--brand); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-block: 20px; }
+.top .name { font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; }
+.top nav { display: flex; gap: 20px; font-size: .92rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--fg); }
+
+.hero { padding-block: 56px 48px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 16px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 4.1rem); line-height: 1.04; letter-spacing: -.02em; margin: 0 0 24px; max-width: 16ch; text-wrap: balance; }
+.lede { font-size: 1.15rem; max-width: 60ch; color: var(--fg); margin: 0 0 24px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0 0 32px; padding: 0; list-style: none; color: var(--muted); font-size: .92rem; }
+.facts li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
+
+/* node chain */
+.flow { display: flex; flex-wrap: wrap; gap: 8px 0; margin: 0; padding: 0; list-style: none; font-family: var(--f-mono); font-size: .76rem; }
+.flow li { background: var(--node); border: 1px solid var(--line); padding: 5px 10px; border-radius: 4px; position: relative; margin-right: 22px; min-width: 0; }
+.flow li:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 22px; height: 1px; background: var(--accent); }
+.flow li:not(:last-child)::before { content: ""; position: absolute; left: calc(100% + 17px); top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+.flow li.hl { border-color: var(--accent); color: var(--accent); }
+
+section { padding-block: 56px; border-bottom: 1px solid var(--line); }
+h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3.4vw, 2.1rem); letter-spacing: -.01em; margin: 0 0 8px; text-wrap: balance; }
+.sec-intro { color: var(--muted); max-width: 62ch; margin: 0 0 36px; }
+
+.case { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 40px; padding-block: 32px; border-top: 1px solid var(--line); }
+.case:first-of-type { border-top: 0; padding-top: 0; }
+.case h3 { font-family: var(--f-display); font-weight: 650; font-size: 1.3rem; line-height: 1.2; margin: 0 0 12px; text-wrap: balance; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.tags li { font-family: var(--f-mono); font-size: .72rem; background: var(--chip); color: var(--fg); padding: 3px 8px; border-radius: 3px; }
+.case .body { min-width: 0; }
+.case .body p { margin: 0 0 14px; max-width: 64ch; }
+.case .label { font-family: var(--f-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 2px; }
+.case .flow { margin-top: 18px; }
+.also { color: var(--muted); font-size: .93rem; }
+.shot { margin: 18px 0 0; }
+.shot img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; background: var(--node); }
+.shot figcaption { font-family: var(--f-mono); font-size: .72rem; color: var(--muted); margin-top: 6px; }
+.diagram { width: 100%; height: auto; display: block; }
+.d-box { fill: var(--node); stroke: var(--line); stroke-width: 1; }
+.d-hl { fill: var(--chip); stroke: var(--accent); stroke-width: 1.5; }
+.d-t { fill: var(--fg); font-family: var(--f-mono); font-size: 12px; text-anchor: middle; }
+.d-s { fill: var(--muted); font-family: var(--f-mono); font-size: 9.5px; text-anchor: middle; }
+.d-a { stroke: var(--accent); stroke-width: 1.4; fill: none; }
+.d-ah { fill: var(--accent); }
+.demo { margin: 18px 0 0; border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; background: var(--node); }
+.demo .dh { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--brand); margin: 0 0 10px; }
+.demo .io { margin: 0 0 12px; font-size: .95rem; }
+.demo .io:last-child { margin-bottom: 0; }
+.demo .io .k { font-family: var(--f-mono); font-size: .7rem; color: var(--muted); margin-right: 6px; border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; }
+.demo .io .verdict { font-family: var(--f-mono); font-size: .8rem; color: var(--accent); }
+.demo blockquote { margin: 8px 0 0; padding: 10px 12px; border-left: 2px solid var(--accent); background: var(--bg); border-radius: 0 4px 4px 0; font-size: .92rem; color: var(--fg); }
+.demo .fine { color: var(--muted); font-size: .84rem; margin: 12px 0 0; }
+.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.plain li { margin: 0; max-width: 70ch; }
+.plain strong { font-weight: 600; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 40px; }
+.grid h3 { font-family: var(--f-display); font-size: 1.05rem; font-weight: 650; margin: 0 0 8px; }
+.grid p { margin: 0; color: var(--muted); font-size: .96rem; }
+.stack-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px 40px; padding-block: 16px; border-top: 1px solid var(--line); align-items: baseline; }
+.stack-row:first-of-type { border-top: 0; }
+.stack-row h3 { font-family: var(--f-display); font-size: 1.05rem; font-weight: 650; margin: 0; }
+
+.contact { border-bottom: 0; padding-bottom: 40px; }
+.mail { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0 0; }
+.mail code { font-family: var(--f-mono); font-size: 1rem; background: var(--chip); padding: 8px 12px; border-radius: 4px; overflow-wrap: anywhere; user-select: all; }
+.mail button { font: inherit; font-size: .92rem; font-weight: 600; background: #E8A838; color: #0C110F; border: 0; padding: 9px 16px; border-radius: 4px; cursor: pointer; }
+.mail button:hover { opacity: .9; }
+.note { color: var(--muted); font-size: .88rem; margin-top: 40px; max-width: 62ch; }
+
+/* --- Systems dashboard (bento) --- */
+.vh { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.dash { padding-block: 8px 4px; }
+.bento { list-style:none; margin:0; padding:0; display:grid; gap:14px;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-areas: "sys stat" "sys ethos"; }
+.tile { background: var(--node); border:1px solid var(--line); border-radius:12px; padding:18px 20px; min-width:0; }
+.t-sys { grid-area:sys; padding:0; overflow:hidden; }
+.t-stat { grid-area:stat; display:flex; flex-direction:column; justify-content:center; }
+.t-ethos { grid-area:ethos; display:flex; flex-direction:column; justify-content:center; }
+.t-tools { grid-area:tools; }
+/* status board */
+.statusboard { position:relative; overflow:hidden; border-radius:12px; height:100%; padding:18px 22px; }
+.sb-scan { position:absolute; left:0; right:0; top:0; height:2px; background:var(--accent); opacity:0; }
+.sb-head { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:6px; }
+.sb-title { font-family:var(--f-mono); font-size:.82rem; color:var(--muted); }
+.sb-stat { font-family:var(--f-mono); font-size:.8rem; color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
+.sb-stat::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+.sb-rows { list-style:none; margin:0; padding:2px 0 0; }
+.sb-rows li { display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-family:var(--f-mono); font-size:.92rem; border-bottom:1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.sb-rows li:last-child { border-bottom:0; }
+.sb-name { color:var(--fg); }
+.sb-s { color:var(--accent); display:inline-flex; align-items:center; gap:7px; font-size:.82rem; }
+.sb-s::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); }
+/* stats */
+.t-stat .s-n { font-family:var(--f-display); font-weight:800; font-size:2.7rem; line-height:1; color:var(--accent); }
+.t-stat .s-l { font-family:var(--f-mono); font-size:.76rem; color:var(--muted); margin-top:5px; }
+.t-stat .s-item + .s-item { margin-top:18px; }
+/* ethos */
+.t-ethos p { margin:0; font-family:var(--f-display); font-weight:600; font-size:1.3rem; line-height:1.3; color:var(--fg); }
+.t-ethos .cm { color:var(--brand); }
+.t-ethos .av { margin-top:14px; font-family:var(--f-mono); font-size:.8rem; color:var(--accent); display:inline-flex; align-items:center; gap:7px; }
+.t-ethos .av::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); }
+/* tools */
+.t-tools .tl-h { font-family:var(--f-mono); font-size:.72rem; letter-spacing:.07em; text-transform:uppercase; color:var(--brand); margin-bottom:12px; }
+.tool-chips { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+.tool-chips li { font-family:var(--f-mono); font-size:.82rem; color:var(--fg); background:var(--chip); border:1px solid var(--line); border-radius:5px; padding:6px 11px; }
+/* CTA buttons + magnetic */
+.cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--f-body); font-size:.95rem; font-weight:600; text-decoration:none; padding:11px 20px; border-radius:6px; transition: transform .18s ease, background .18s ease, border-color .18s ease, opacity .18s ease; }
+.btn-primary { background:#E8A838; color:#0C110F; }
+.btn-primary:hover { opacity:.92; }
+.btn-ghost { background:transparent; color:var(--fg); border:1px solid var(--line); }
+.btn-ghost:hover { border-color:var(--accent); }
+.magnetic { will-change:transform; }
+/* FAQ */
+.faq details { border-bottom:1px solid var(--line); }
+.faq details:first-child { border-top:1px solid var(--line); }
+.faq summary { cursor:pointer; list-style:none; padding:16px 2px; font-family:var(--f-display); font-weight:600; font-size:1.05rem; display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; color:var(--accent); font-family:var(--f-mono); font-size:1.35rem; line-height:1; }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { margin:0 0 18px; color:var(--muted); max-width:72ch; }
+/* how I build — process timeline */
+.timeline { list-style:none; margin:26px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:26px; position:relative; }
+.timeline::before { content:""; position:absolute; top:17px; left:14px; right:14px; height:1px; background:var(--line); }
+.tl-step { position:relative; }
+.tl-n { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--node); border:1px solid var(--line); color:var(--accent); font-family:var(--f-mono); font-size:.9rem; position:relative; z-index:1; margin-bottom:15px; }
+.tl-step.hl .tl-n { border-color:var(--brand); color:var(--brand); box-shadow:0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent); }
+.tl-step h3 { margin:0 0 7px; font-size:1.05rem; }
+.tl-step.hl h3 { color:var(--brand); }
+.tl-step p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.5; }
+/* tech marquee */
+.marquee { margin:26px 0 6px; border-block:1px solid var(--line); padding:15px 0; overflow:hidden; position:relative; }
+.marquee::before, .marquee::after { content:""; position:absolute; top:0; bottom:0; width:90px; z-index:2; pointer-events:none; }
+.marquee::before { left:0; background:linear-gradient(90deg, var(--bg), transparent); }
+.marquee::after { right:0; background:linear-gradient(270deg, var(--bg), transparent); }
+.marquee .track { display:flex; gap:46px; width:max-content; animation: mq 30s linear infinite; }
+.marquee .track span { font-family:var(--f-mono); font-size:.92rem; color:var(--muted); white-space:nowrap; display:inline-flex; align-items:center; gap:10px; }
+.marquee .track span::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); }
+@keyframes mq { to { transform: translateX(-50%); } }
+/* boot — only when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  .sb-rows li { opacity:0; transform:translateY(7px); animation: sbRow .5s ease forwards; animation-delay: calc(.35s + var(--i) * .16s); }
+  .sb-s { color:var(--muted); animation: sbLive .45s ease forwards; animation-delay: calc(.5s + var(--i) * .16s); }
+  .sb-s::before { background:var(--muted); animation: sbDot .45s ease forwards; animation-delay: calc(.5s + var(--i) * .16s); }
+  .sb-stat { opacity:0; animation: sbRow .5s ease forwards; animation-delay: 1.5s; }
+  .sb-scan { animation: sbScan 1.35s ease forwards; }
+  .timeline.reveal .tl-step { opacity:0; transform:translateY(10px); }
+  .timeline.reveal .tl-step.in { opacity:1; transform:none; transition:opacity .5s ease, transform .5s ease; }
+}
+@keyframes sbRow { to { opacity:1; transform:none; } }
+@keyframes sbLive { to { color:var(--accent); } }
+@keyframes sbDot { to { background:var(--accent); } }
+@keyframes sbScan { 0%{ opacity:.55; top:0; } 88%{ opacity:.55; } 100%{ opacity:0; top:100%; } }
+
+@media (max-width: 760px) {
+  .case, .stack-row { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 40px 36px; }
+  section { padding-block: 44px; }
+  .bento { grid-template-columns:1fr; grid-template-areas:"sys" "stat" "ethos"; }
+  .t-stat { flex-direction:row; gap:30px; }
+  .t-stat .s-item + .s-item { margin-top:0; }
+  .timeline { grid-template-columns:1fr; gap:22px; }
+  .timeline::before { display:none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style>.top a.name{font-family:var(--f-display);font-weight:600;font-size:1.05rem} .bento[style] .tile{grid-area:auto} @media (max-width:760px){.bento[style]{grid-template-columns:1fr 1fr!important}}</style>
+</head><body>
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="/" style="color:var(--fg);text-decoration:none">Sel Ballesteros</a>
+    <nav aria-label="Sections">
+      <a href="/#self">← Self-built</a>
+      <a href="/xray/" style="color:var(--accent)">X-ray ✦</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Case study · Self-built · Live since 12 Nov 2026</p>
+    <h1>Catching automations that fail without telling anyone</h1>
+    <p class="lede">A daily health check I built for my own n8n and Make automations. It finds the silent problems, like a schedule that stopped firing, a workflow left off, a feed that went quiet or a key pasted into a node, and sends me one Telegram message every morning.</p>
+    <ul class="facts">
+      <li>n8n · Make API · Telegram · GitHub</li>
+      <li>Read-only on what it watches</li>
+      <li>No paid tools, no AI calls</li>
+    </ul>
+  </div>
+
+  <section class="dash" aria-label="At a glance" style="border-bottom:0">
+    <ul class="bento" style="grid-template-columns:repeat(4,1fr);grid-template-areas:none">
+      <li class="tile t-stat"><div class="s-n">57</div><div class="s-l">n8n workflows checked each morning, plus every Make scenario</div></li>
+      <li class="tile t-stat"><div class="s-n">13</div><div class="s-l">separate checks per run</div></li>
+      <li class="tile t-stat"><div class="s-n">&lt;20s</div><div class="s-l">per run, daily at 08:05</div></li>
+      <li class="tile t-stat"><div class="s-n">1</div><div class="s-l">message a day, sorted by project</div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>The problem</h2>
+    <p class="sec-intro" style="margin-bottom:18px">I run dozens of automations across six areas: two event platforms, my studio's back office, a resort, a learning bot and my job-search pipeline. In n8n and Make, a run can show a green "success" while the real problem goes unnoticed:</p>
+    <ul class="plain">
+      <li><strong>A schedule stops firing.</strong> Nothing errors, so nothing alerts. You find out when a customer asks where their reminder went.</li>
+      <li><strong>A workflow gets left off after an edit</strong>, or the fix is saved but never published, so the old version keeps running.</li>
+      <li><strong>A source goes quiet.</strong> The job feed returns zero new rows, every run "succeeds", and the pipeline starves.</li>
+      <li><strong>Old work keeps running.</strong> Workflows for a finished event still sit live with public webhooks open.</li>
+    </ul>
+    <p style="max-width:64ch;margin-top:18px">Each one stays hidden until a person happens to notice. I wanted to find them every morning before anyone else did.</p>
+  </section>
+
+  <section>
+    <h2>Constraints I set</h2>
+    <div class="grid" style="margin-top:24px">
+      <div><h3>Can't break what it watches</h3><p>It reads the n8n and Make APIs and never edits a workflow. Its only write is one report file to a repo.</p></div>
+      <div><h3>Free to run</h3><p>It runs on my own n8n server, with no monitoring subscription and no AI calls. Every check is plain logic, so the same input always gives the same answer.</p></div>
+      <div><h3>No crying wolf</h3><p>If a daily message is mostly false alarms, I'd stop reading it within a week, so every check has to be one I can trust.</p></div>
+      <div><h3>Never leak a secret</h3><p>It scans for pasted keys and tokens but only reports the node and the key type. It never shows the value.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What I built</h2>
+    <p class="sec-intro">One n8n workflow with 15 nodes. It runs every morning at 08:05 Manila time and can also be run on demand.</p>
+    <figure class="shot" style="margin-bottom:28px"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Watchdog flow: daily it reads n8n and Make, runs its checks, sends a Telegram digest and writes the full report to a repo.">
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" class="d-ah"/></marker></defs>
+      <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Daily</text><text class="d-s" x="60" y="56">08:05</text>
+      <rect class="d-box" x="146" y="16" width="120" height="56" rx="6"/><text class="d-t" x="206" y="40">Read n8n</text><text class="d-s" x="206" y="56">+ Make + feeds</text>
+      <rect class="d-hl" x="292" y="16" width="120" height="56" rx="6"/><text class="d-t" x="352" y="40">13 checks</text><text class="d-s" x="352" y="56">route by project</text>
+      <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Telegram</text><text class="d-s" x="498" y="56">sent first</text>
+      <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Full report</text><text class="d-s" x="644" y="56">to repo</text>
+      <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+    </svg><figcaption>My own diagram of the live workflow.</figcaption></figure>
+
+    <div class="stack-row"><h3>n8n checks</h3><p style="margin:0">Schedules that didn't fire on time · last scheduled run failed · errors in the last 24 hours · built but switched off (and edited recently) · edits saved but not published · no error handler attached · timezone not set to Manila · possible hardcoded secrets</p></div>
+    <div class="stack-row"><h3>Make checks</h3><p style="margin:0">Invalid scenarios · stuck incomplete runs · active but paused · switched off but edited recently</p></div>
+    <div class="stack-row"><h3>Data freshness</h3><p style="margin:0">The newest row in each key data table (job feeds, lead pipeline). If nothing new has arrived in 3 days, the feed is flagged even though every run "succeeded".</p></div>
+    <div class="stack-row"><h3>Output</h3><p style="margin:0">One Telegram message grouped by project, each group with a link to the chat where that system is maintained and a ready-to-paste fix request. The full report is written to a Git repo each morning.</p></div>
+  </section>
+
+  <section>
+    <h2>Decisions that make it trustworthy</h2>
+    <ul class="plain" style="margin-top:24px">
+      <li><strong>It says "I couldn't check" instead of passing quietly.</strong> If an API response is missing a field a check needs, that check is listed under "Checks that could not run". A missing check never shows up as all clear.</li>
+      <li><strong>A missing run only counts as missed if a record could exist.</strong> Some workflows don't save successful runs, and the server only keeps so much history. In those cases it says it can't verify from history, so it doesn't raise a false alarm.</li>
+      <li><strong>Telegram goes out first, the repo write second.</strong> If GitHub is down, the morning alert still arrives.</li>
+      <li><strong>It detects, it doesn't fix.</strong> Each issue is sent to the project that owns it, where the context lives. A watchdog that edits production would be one more thing to watch.</li>
+      <li><strong>Silencing lives in its own settings.</strong> Intentional exceptions go in an ignore list in the watchdog's config, so quieting an alert never means editing a live workflow.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What it caught</h2>
+    <p class="sec-intro">Real findings from the first weeks, from my own systems.</p>
+    <div class="stack-row"><h3>13 forgotten workflows</h3><p style="margin:0">A finished event's workflows were still live, with public webhooks open, and hadn't run in a month. I checked that nothing else depended on them, then archived all 13. The webhooks now return 404, and the change is reversible.</p></div>
+    <div class="stack-row"><h3>Broken studio scenarios</h3><p style="margin:0">It flagged an invalid Make scenario and stuck incomplete runs in my studio's booking automations, which were handed to that project to fix.</p></div>
+    <div class="stack-row"><h3>A pipeline erroring 4×</h3><p style="margin:0">It caught my client-acquisition pipeline failing four times in one day before I'd noticed anything was off.</p></div>
+    <div class="stack-row"><h3>A blind spot in itself</h3><p style="margin:0">A feed that returns nothing doesn't error, so I added the data-freshness check. Now a stalled job feed shows up even when every run is green.</p></div>
+    <div class="demo" style="margin-top:28px">
+      <p class="dh">What lands on my phone — a real digest</p>
+      <blockquote>🩺 Automation Health — 57 n8n workflows checked<br>[Career] 💥 Errors, last 24h: Client Acquisition Engine — 4×<br>[VPS] 🔴 Built but OFF (6): …<br>⏳ Stale data sources: none</blockquote>
+      <p class="fine">Trimmed for length. A quiet day is a single "all clear" line.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I verified it</h2>
+    <ul class="plain" style="margin-top:24px">
+      <li><strong>Tested on demand before every publish</strong> with a manual trigger, then checked the Telegram message and the repo file were both actually written, not just marked successful.</li>
+      <li><strong>Versioned with a rollback</strong> for every change, and I read the live version before editing so I don't overwrite fixes made elsewhere.</li>
+      <li><strong>It monitors itself too.</strong> It has its own error workflow, so if the watchdog fails, I still get told.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I'd do next</h2>
+    <p style="max-width:64ch">Add instant alerts on top of the daily sweep: n8n's error trigger and Make's error routes, so a failure reaches me in minutes instead of the next morning. The daily check stays as the safety net for problems that never produce an error at all.</p>
+  </section>
+
+  <section class="contact">
+    <h2>Want this for your automations?</h2>
+    <p style="max-width:62ch">The same setup works on any n8n or Make account: read-only, no new subscriptions, alerts grouped by whoever owns each system. Tell me what you're running and I'll tell you what it would check.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/#contact">Get in touch →</a>
+      <a class="btn btn-ghost" href="/#self">Back to self-built systems</a>
+    </div>
+    <p class="note">Numbers on this page come from the live workflow and its run history, as of 1 Dec 2026.</p>
+  </section>
+</div>
+</body></html>
