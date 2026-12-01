@@ -8,7 +8,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://selballesteros.com/watchdog/">
 <meta property="og:title" content="Case study: catching automations that fail without telling anyone">
-<meta property="og:description" content="A read-only daily health check across 57 n8n workflows and every Make scenario, with 13 checks and one Telegram message a day.">
+<meta property="og:description" content="A read-only daily health check across 93 n8n workflows and every Make scenario, with 13 checks and one Telegram message a day.">
 <meta property="og:image" content="https://selballesteros.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -245,7 +245,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 
   <section class="dash" aria-label="At a glance" style="border-bottom:0">
     <ul class="bento" style="grid-template-columns:repeat(4,1fr);grid-template-areas:none">
-      <li class="tile t-stat"><div class="s-n">57</div><div class="s-l">n8n workflows checked each morning, plus every Make scenario</div></li>
+      <li class="tile t-stat"><div class="s-n">93</div><div class="s-l">n8n workflows checked (58 active), plus every Make scenario</div></li>
       <li class="tile t-stat"><div class="s-n">13</div><div class="s-l">separate checks per run</div></li>
       <li class="tile t-stat"><div class="s-n">&lt;20s</div><div class="s-l">per run, daily at 08:05</div></li>
       <li class="tile t-stat"><div class="s-n">1</div><div class="s-l">message a day, sorted by project</div></li>
@@ -286,6 +286,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Full report</text><text class="d-s" x="644" y="56">to repo</text>
       <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
     </svg><figcaption>My own diagram of the live workflow.</figcaption></figure>
+    <figure class="shot" style="margin:-8px 0 28px"><img src="/watchdog/canvas.png" width="952" height="307" loading="lazy" alt="The Watchdog workflow in the n8n editor: a daily 08:05 schedule and a manual Run now trigger feed a Config node, which branches into Collect, Check schedules and Report, plus a Freshness branch."><figcaption>The live workflow in my n8n editor, node groups collapsed. Screenshot, 1 Dec 2026.</figcaption></figure>
 
     <div class="stack-row"><h3>n8n checks</h3><p style="margin:0">Schedules that didn't fire on time · last scheduled run failed · errors in the last 24 hours · built but switched off (and edited recently) · edits saved but not published · no error handler attached · timezone not set to Manila · possible hardcoded secrets</p></div>
     <div class="stack-row"><h3>Make checks</h3><p style="margin:0">Invalid scenarios · stuck incomplete runs · active but paused · switched off but edited recently</p></div>
@@ -311,11 +312,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <div class="stack-row"><h3>Broken studio scenarios</h3><p style="margin:0">It flagged an invalid Make scenario and stuck incomplete runs in my studio's booking automations, which were handed to that project to fix.</p></div>
     <div class="stack-row"><h3>A pipeline erroring 4×</h3><p style="margin:0">It caught my client-acquisition pipeline failing four times in one day before I'd noticed anything was off.</p></div>
     <div class="stack-row"><h3>A blind spot in itself</h3><p style="margin:0">A feed that returns nothing doesn't error, so I added the data-freshness check. Now a stalled job feed shows up even when every run is green.</p></div>
-    <div class="demo" style="margin-top:28px">
-      <p class="dh">What lands on my phone — a real digest</p>
-      <blockquote>🩺 Automation Health — 57 n8n workflows checked<br>[Career] 💥 Errors, last 24h: Client Acquisition Engine — 4×<br>[VPS] 🔴 Built but OFF (6): …<br>⏳ Stale data sources: none</blockquote>
-      <p class="fine">Trimmed for length. A quiet day is a single "all clear" line.</p>
-    </div>
+    <figure class="shot" style="margin-top:28px;max-width:520px"><img src="/watchdog/digest.png" width="467" height="328" loading="lazy" alt="Telegram message: Automation Health, Dec 1 2026. 93 n8n workflows checked, 58 active. Three schedules can't be verified from run history. Estudyo section: one Make scenario with 3 stuck incomplete runs, one invalid Make scenario, with a link to the Estudyo chat and a paste-ready fix request."><figcaption>A real digest on Telegram, 1 Dec 2026 (top section shown). Note the "can't be verified" line: it says so instead of guessing.</figcaption></figure>
   </section>
 
   <section>
@@ -339,7 +336,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       <a class="btn btn-primary" href="/#contact">Get in touch →</a>
       <a class="btn btn-ghost" href="/#self">Back to self-built systems</a>
     </div>
-    <p class="note">Numbers on this page come from the live workflow and its run history, as of 1 Dec 2026.</p>
+    <p class="note">Numbers and screenshots on this page come from the live workflow and its Telegram digests, as of 1 Dec 2026. The workflow count keeps growing as I build more.</p>
   </section>
 </div>
 </body></html>
