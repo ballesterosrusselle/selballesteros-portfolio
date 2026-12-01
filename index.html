@@ -85,6 +85,9 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 .d-s { fill: var(--muted); font-family: var(--f-mono); font-size: 9.5px; text-anchor: middle; }
 .d-a { stroke: var(--accent); stroke-width: 1.4; fill: none; }
 .d-ah { fill: var(--accent); }
+@keyframes d-travel { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+.d-pulse { fill: var(--accent); r: 6; stroke: var(--bg); stroke-width: 2; filter: drop-shadow(0 0 5px var(--accent)); animation: d-travel 3.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .d-pulse { display: none; } }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .plain li { margin: 0; max-width: 70ch; }
 .plain strong { font-weight: 600; }
@@ -345,6 +348,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
             <path class="d-a" d="M598 90 L626 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M758 90 L786 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M382 118 L382 150" marker-end="url(#ah)"/>
+            <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M72 90 L825 90')"/>
           </svg>
           <figcaption>How the engine works — nothing reaches a prospect without my tap. (My own diagram, not a screenshot.)</figcaption>
         </figure>
@@ -366,6 +370,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Telegram</text><text class="d-s" x="498" y="56">digest</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Write to</text><text class="d-s" x="644" y="56">repo</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>Daily health check across my whole stack. My own diagram.</figcaption></figure>
       </div>
     </article>
@@ -385,6 +390,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Commit to</text><text class="d-s" x="498" y="56">repo</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Indexed +</text><text class="d-s" x="644" y="56">searchable</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>Links and videos become searchable notes. My own diagram.</figcaption></figure>
       </div>
     </article>
@@ -405,6 +411,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <rect class="d-box" x="438" y="16" width="120" height="56" rx="6"/><text class="d-t" x="498" y="40">Offline</text><text class="d-s" x="498" y="56">check-in</text>
           <rect class="d-box" x="584" y="16" width="120" height="56" rx="6"/><text class="d-t" x="644" y="40">Locked</text><text class="d-s" x="644" y="56">live log</text>
           <path class="d-a" d="M120 44 L146 44" marker-end="url(#ah)"/><path class="d-a" d="M266 44 L292 44" marker-end="url(#ah)"/><path class="d-a" d="M412 44 L438 44" marker-end="url(#ah)"/><path class="d-a" d="M558 44 L584 44" marker-end="url(#ah)"/>
+          <circle class="d-pulse" r="6" cx="0" cy="0" style="offset-path:path('M60 44 L644 44')"/>
         </svg><figcaption>~130-guest debut platform, reused from Operation Ross. My own diagram.</figcaption></figure>
       </div>
     </article>
