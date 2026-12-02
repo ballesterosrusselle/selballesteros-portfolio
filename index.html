@@ -1,4 +1,5 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230D1412'/%3E%3Ccircle%20cx='16'%20cy='16'%20r='5'%20fill='%2334C08A'/%3E%3C/svg%3E">
 <title>Sel Ballesteros Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Russelle Ballesteros — AI Automation Specialist. I build the n8n, Make.com & AI systems that run a business's operations in the background. 50+ automations in production, 15+ systems built end to end.">
@@ -228,8 +229,58 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
   .timeline { grid-template-columns:1fr; gap:22px; }
   .timeline::before { display:none; }
 }
+
+/* ===== audit pass: skim + motion + hero polish ===== */
+html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
+.skip { position:absolute; left:-9999px; top:0; z-index:200; background:var(--accent); color:#07140F; padding:10px 16px; border-radius:0 0 6px 0; font-weight:600; text-decoration:none; }
+.skip:focus { left:0; }
+.progress { position:fixed; top:0; left:0; right:0; height:3px; z-index:100; pointer-events:none; }
+.progress span { display:block; height:100%; width:0; background:var(--accent); }
+/* sticky nav + scroll-spy */
+.top { position:sticky; top:0; z-index:50; background:var(--bg); border-bottom:1px solid transparent; transition:border-color .25s ease; }
+.top.stuck { border-bottom-color:var(--line); }
+.top nav a.active { color:var(--fg); }
+.top nav a.active::after { content:""; display:block; height:2px; margin-top:3px; border-radius:2px; background:var(--accent); }
+/* collapsible case detail */
+.more { margin-top:10px; border-top:1px dashed color-mix(in srgb, var(--line) 70%, transparent); padding-top:4px; }
+.more > summary { cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:8px; font-family:var(--f-mono); font-size:.74rem; letter-spacing:.05em; text-transform:uppercase; color:var(--accent); padding:8px 0; }
+.more > summary::-webkit-details-marker { display:none; }
+.more > summary::before { content:"Read more"; }
+.more[open] > summary::before { content:"Show less"; }
+.more > summary::after { content:"+"; font-family:var(--f-mono); font-size:1.15rem; line-height:1; }
+.more[open] > summary::after { content:"\2013"; }
+.more > :nth-child(2) { margin-top:4px; }
+/* card hover (fine pointers only) */
+@media (hover:hover) and (pointer:fine) {
+  .tile { transition:border-color .2s ease, transform .2s ease; }
+  .tile:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); transform:translateY(-2px); }
+  #hire .grid > div { transition:transform .2s ease, border-color .2s ease; }
+  #hire .grid > div:hover { transform:translateY(-2px); }
+}
+/* motion: hero reveal + CAE pipeline pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .eyebrow, .hero h1, .hero .lede, .hero .facts, .hero .cta-row { opacity:0; transform:translateY(12px); animation:heroIn .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero h1 { animation-delay:.07s; }
+  .hero .lede { animation-delay:.16s; }
+  .hero .facts { animation-delay:.26s; }
+  .hero .cta-row { animation-delay:.34s; }
+  .cae.anim-on .pulse { animation:caeDot 5.5s ease-in-out infinite; }
+  .cae.anim-on .pulse-g { animation:caeDotG 5.5s ease-in-out infinite; }
+  .cae.anim-on .d-node { animation:caeNode 5.5s ease-in-out infinite; animation-delay:var(--d,0s); }
+  .cae.anim-on .d-appr { animation:caeAppr 5.5s ease-in-out infinite; animation-delay:var(--d,0s); }
+}
+@keyframes heroIn { to { opacity:1; transform:none; } }
+@keyframes caeDot { 0%{ transform:translateX(100px); opacity:0 } 5%{ opacity:1 } 72%{ transform:translateX(830px); opacity:1 } 79%{ transform:translateX(830px); opacity:0 } 100%{ transform:translateX(830px); opacity:0 } }
+@keyframes caeDotG { 0%{ transform:translateX(100px); opacity:0 } 5%{ opacity:.3 } 72%{ transform:translateX(830px); opacity:.3 } 79%{ transform:translateX(830px); opacity:0 } 100%{ transform:translateX(830px); opacity:0 } }
+@keyframes caeNode { 0%,100%{ stroke:var(--line); } 6%{ stroke:var(--accent); } 13%{ stroke:var(--accent); } 20%{ stroke:var(--line); } }
+@keyframes caeAppr { 0%,100%{ filter:none; } 6%,20%{ filter:drop-shadow(0 0 5px var(--accent)); } }
+
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span></span></div>
+<a class="skip" href="#main">Skip to main content</a>
 
 <div class="wrap">
   <header class="top">
@@ -247,7 +298,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     </nav>
   </header>
 
-  <div class="hero">
+  <div class="hero" id="main" tabindex="-1">
     <p class="eyebrow">Automation and backend</p>
     <h1>I build the automations operations teams run on.</h1>
     <p class="lede">Backend and automation manager with four years of hands-on delivery in n8n, Make and Monday.com. I connect booking platforms, Slack, spreadsheets and data warehouses so that routine work runs itself and people can get answers without asking an engineer.</p>
@@ -317,12 +368,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>When a guide, price or balance changed on a booking, the reason sat in a long audit log that only a few people could read. Support and ops waited on the tech team for every answer.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>Anyone mentions the bot with a booking reference and a question. It reads the booking's full history without any ability to change it, parses every entry, and replies in the thread with the cause. Follow-up questions continue in the same thread without another mention. I extended the same pattern to product and promotion logs.</p>
         <p class="also">Design choice: strictly read-only, so the bot can explain a booking but can never alter one.</p>
         <ol class="flow">
           <li>@mention in Slack</li><li>Extract booking ref</li><li class="hl">Read-only log fetch</li><li>Parse history</li><li>LLM explains cause</li><li>Threaded reply</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -332,11 +385,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Customer reviews from several platforms were logged by editing a shared Google Sheet by hand. Rows could be overwritten and low ratings were logged without evidence.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A small web app for logging reviews. Each entry is validated on save, and anything under five stars needs a screenshot. An LLM call suggests whether a complaint is about the guide or something else. Edits go into a queue and a writer workflow flushes it into the sheet every minute, while a snapshot copied every 10 minutes keeps the app fast. Direct edit access to the sheet was removed.</p>
         <ol class="flow">
           <li>Web app</li><li class="hl">Save webhook + validation</li><li>Edit queue</li><li>Writer, every 1 min</li><li>Sheet</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -346,12 +401,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Overpaid or part-paid bookings were found late, often only at reconciliation time.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A watcher that posts to Slack when a booking's balance goes off or changes, and replies in the same thread once it returns to zero. It combines a webhook queue, a 5-minute check and a daily sweep so a missed event cannot hide a problem. A companion batch job read each flagged booking's log and stored the cause.</p>
         <p class="also">Related data work: recovered 444 bookings missing from the master sheet by looking them up directly in the booking API and appending what it found.</p>
         <ol class="flow">
           <li>Webhook queue</li><li>5-min check</li><li>Daily sweep</li><li class="hl">Compare to known balance</li><li>Slack alert</li><li>Thread reply when settled</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -361,11 +418,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Team leads wanted regular numbers on reviews, sales, merchandise and upgrades, but the data lived across Monday boards, a warehouse and several sheets.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A monthly pipeline that joins the three sources across a five-layer team structure and posts to each team's Slack channel. It picks one of three message templates (standard tour, cooking class, single-tour destination), unifies four cooking class types, and ranks city-level sales leaderboards where team-level attribution was not possible.</p>
         <ol class="flow">
           <li>Monthly schedule</li><li>Monday + BigQuery + Sheets</li><li class="hl">Roll up by team layer</li><li>Choose template</li><li>Slack post</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -375,11 +434,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Reviews arrived on several marketplaces, each with its own format and account, and replies were written from scratch.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>Pipelines that pull reviews from each platform, remove duplicates, match them to the right guide, draft a reply, and write everything to one unified Monday.com board. Reviews under five stars follow a separate path.</p>
         <ol class="flow">
           <li>Platform APIs</li><li>De-duplicate</li><li class="hl">Match guide</li><li>Draft reply</li><li>Unified board</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -389,11 +450,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Month-end statements for partners and suppliers were assembled by hand, and every correction meant redoing the summary.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>On the first of each month, a workflow pulls the previous cycle's bookings, totals them per partner, applies manual adjustments from a sheet, and files the result on a Monday.com board. It builds a spreadsheet and Excel breakdown and emails the partner with a response link to confirm or dispute. Promo-code partners run through a second stream, adjustment problems raise an alert, and a corrected summary can be re-sent through one generic webhook. A companion invoice flow handles disputed and approved states, confirmation and upload.</p>
         <ol class="flow">
           <li>1st of month</li><li>Pull bookings</li><li class="hl">Total per partner</li><li>Apply adjustments</li><li>Sheet + Excel breakdown</li><li>Email: confirm or dispute</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -403,11 +466,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Offboarding steps lived in email threads and memory, and HR depended on someone technical for every change.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A Monday.com offboarding board driven by a Make scenario. A submitted form triggers the notice email and creates the board with its checklist. I made the logic readable enough that HR can ask for changes directly, and tested edits on a copy of the scenario before touching the live one. I also wrote plain-English documentation of recruitment, onboarding and offboarding scenarios for a leadership presentation.</p>
         <ol class="flow">
           <li>HR form</li><li class="hl">Make scenario</li><li>Notice email</li><li>Offboarding board</li><li>Checklist groups</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -417,12 +482,14 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Replying to Google reviews meant checking each business profile by hand. Reviews with a star rating but no text, and reviews logged but never answered, slipped through.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>One hourly poller that replaced a separate workflow per location. It reads the list of live locations from a Monday.com board, so adding a location means adding a row. A shared review agent removes duplicates against the board, logs each review, decides whether it needs a reply (including star-only reviews), drafts one with an LLM, posts it through the Google API, and writes the outcome back to the board and Slack. Every failure branch raises a Slack alert.</p>
         <p class="also">Debugging worth noting: I traced a silent loss of items (50 in, 34 out) to a built-in node that batched many lookups into one call, and a sub-workflow that returned only its last branch. I replaced both with direct API calls and an explicit merge step.</p>
         <ol class="flow">
           <li>Hourly schedule</li><li>Live locations from Monday</li><li>Fetch reviews</li><li class="hl">De-duplicate + log</li><li>LLM drafts reply</li><li>Post to Google</li><li>Outcome to board + Slack</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -432,11 +499,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>When a sales channel removed a discount from an existing booking, someone had to notice and re-apply it by hand.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A webhook receives every booking update, checks whether an offer was removed, matches it to the right internal offer, and re-applies it through the booking API. Slack gets a summary of what changed. A discount with no internal match stops and raises an alert instead of guessing, with instructions for the fix.</p>
         <ol class="flow">
           <li>Booking update webhook</li><li>Offer removed?</li><li class="hl">Match internal offer</li><li>Re-apply via API</li><li>Slack summary</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -446,11 +515,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Guides and hosts needed a dependable heads-up about the next day's tours, without checking a scheduling board.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>At 8 PM local time, a workflow pulls tomorrow's tours from the scheduling board, skips cancelled ones, and splits multiple guides and hosts. It matches each person to a private Slack channel from a directory sheet, tags them by looking up their Slack account by email, and sends one message per person, sorted by time, even when they have several tours. Each message says plainly that pax can still change, and warns when a tour shows zero pax. I migrated it from Make to n8n.</p>
         <ol class="flow">
           <li>Daily 8 PM</li><li>Tomorrow's tours</li><li>Skip cancelled</li><li class="hl">Match to directory</li><li>Tag in Slack</li><li>One message per person</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -460,11 +531,13 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Customer questions by phone and text were answered one at a time by staff, including many routine ones.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I designed</span>An architecture for AI agents with a four-tier escalation hierarchy, tying together telephony, voice, SMS, workflow automation and the booking and operations systems, so routine questions are resolved early and complex ones reach a person with context.</p>
         <ol class="flow">
           <li>Inbound call or SMS</li><li class="hl">Tier 1</li><li>Tier 2</li><li>Tier 3</li><li>Tier 4</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
   </section>
 
@@ -482,25 +555,25 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
         <p><span class="label">What I built</span>Every few hours it pulls role and lead signals from several job sources, scores each with a free keyword pass plus an LLM against a qualification rubric, drafts honest first-contact outreach, and sends only the strong ones to me on Telegram with one-tap Approve / Skip. Nothing is ever sent to a prospect without my tap.</p>
         <p class="also">Design choice: a hard human approval gate and an honesty rubric — no promised results, no invented metrics — so the engine finds and drafts, but a person always decides.</p>
         <figure class="shot">
-          <svg class="diagram" viewBox="0 0 900 215" role="img" aria-label="Client Acquisition Engine data flow: seven feed sources merge, get scored, contract leads are qualified and drafted by Claude then sent to Telegram for human approval before entering the pipeline; full-time roles go to a job-hunt digest.">
+          <svg class="diagram cae" viewBox="0 0 900 215" role="img" aria-label="Client Acquisition Engine data flow: seven feed sources merge, get scored, contract leads are qualified and drafted by Claude then sent to Telegram for human approval before entering the pipeline; full-time roles go to a job-hunt digest. Animated: a pulse travels the pipeline, lighting each step as it passes.">
             <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" class="d-ah"/></marker></defs>
-            <rect class="d-box" x="8" y="62" width="150" height="56" rx="6"/>
+            <rect class="d-box d-node" style="--d:0s" x="8" y="62" width="150" height="56" rx="6"/>
             <text class="d-t" x="83" y="86">7 feed sources</text>
             <text class="d-s" x="83" y="102">OLJ · Upwork · +5</text>
-            <rect class="d-box" x="188" y="62" width="118" height="56" rx="6"/>
+            <rect class="d-box d-node" style="--d:.79s" x="188" y="62" width="118" height="56" rx="6"/>
             <text class="d-t" x="247" y="86">Score &amp; sort</text>
             <text class="d-s" x="247" y="102">keyword · no AI</text>
-            <rect class="d-box" x="336" y="62" width="92" height="56" rx="6"/>
+            <rect class="d-box d-node" style="--d:1.53s" x="336" y="62" width="92" height="56" rx="6"/>
             <text class="d-t" x="382" y="94">Contract?</text>
-            <rect class="d-box" x="458" y="62" width="140" height="56" rx="6"/>
+            <rect class="d-box d-node" style="--d:2.32s" x="458" y="62" width="140" height="56" rx="6"/>
             <text class="d-t" x="528" y="86">Qualify + draft</text>
             <text class="d-s" x="528" y="102">Claude · rubric</text>
-            <rect class="d-hl" x="628" y="62" width="130" height="56" rx="6"/>
+            <rect class="d-hl d-appr" style="--d:3.21s" x="628" y="62" width="130" height="56" rx="6"/>
             <text class="d-t" x="693" y="86">Approve</text>
             <text class="d-s" x="693" y="102">you · on Telegram</text>
-            <rect class="d-box" x="788" y="62" width="104" height="56" rx="6"/>
+            <rect class="d-box d-node" style="--d:3.96s" x="788" y="62" width="104" height="56" rx="6"/>
             <text class="d-t" x="840" y="94">Pipeline</text>
-            <rect class="d-box" x="336" y="150" width="140" height="48" rx="6"/>
+            <rect class="d-box d-node" style="--d:1.9s" x="336" y="150" width="140" height="48" rx="6"/>
             <text class="d-t" x="406" y="179">Job Hunt digest</text>
             <path class="d-a" d="M158 90 L186 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M306 90 L334 90" marker-end="url(#ah)"/>
@@ -508,8 +581,10 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
             <path class="d-a" d="M598 90 L626 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M758 90 L786 90" marker-end="url(#ah)"/>
             <path class="d-a" d="M382 118 L382 150" marker-end="url(#ah)"/>
+            <circle class="pulse-g" cx="0" cy="90" r="9" fill="var(--accent)" opacity="0"/>
+            <circle class="pulse" cx="0" cy="90" r="4.5" fill="var(--accent)" opacity="0"/>
           </svg>
-          <figcaption>How the engine works — nothing reaches a prospect without my tap. (My own diagram, not a screenshot.)</figcaption>
+          <figcaption>Watch it run — nothing reaches a prospect without my tap. (My own diagram, animated in code.)</figcaption>
         </figure>
         <div class="demo">
           <p class="dh">See it decide — two real OnlineJobs.ph posts</p>
@@ -529,6 +604,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>I run dozens of automations. A silent failure — a stale feed, a skipped schedule — can hide for days behind a green checkmark.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>A daily check across all my n8n and Make automations — missed schedules, 24-hour errors, stale data sources, hardcoded secrets, missing error handlers — rolled into one Telegram digest grouped by project, with the full report written to a repo each morning.</p>
         <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Watchdog flow: daily it reads n8n and Make, runs its checks, sends a Telegram digest and writes the full report to a repo.">
           <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Daily</text><text class="d-s" x="60" y="56">08:05</text>
@@ -544,7 +620,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <p class="fine">A real digest from this workflow, grouped by project. A quiet day = one "all clear" line.</p>
         </div>
         <p style="margin:16px 0 0"><a href="/watchdog/" style="font-weight:600">Read the full case study →</a></p>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -554,6 +631,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Problem</span>Useful articles and videos scrolled past and were lost by the time a decision needed them.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>Send a link, article or video to a Telegram bot; it transcribes video audio with Whisper, has an LLM write structured study notes, commits them to a Git repo and indexes them so I can search everything I've read later.</p>
         <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Learning Vault flow: a Telegram link is transcribed with Whisper, an LLM writes notes, they are committed to a repo and indexed for search.">
           <rect class="d-box" x="0" y="16" width="120" height="56" rx="6"/><text class="d-t" x="60" y="40">Telegram</text><text class="d-s" x="60" y="56">link</text>
@@ -571,7 +649,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           </div>
           <p class="fine">A real note the vault produced — now searchable from my phone.</p>
         </div>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -581,6 +660,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Context</span>Reused and extended my Operation Ross platform for an 18th-birthday debut of around 130 guests.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">What I built</span>Roster-aware RSVP reconciliation; an offline-capable QR check-in with an append-only lock so a check-in can't be double-entered or overwritten; a guest-message collector with a server-enforced deadline; and scheduled reminder emails that carry each household's QR pass.</p>
         <p class="also">The point: I built the check-in and message systems once for Ross, productised them, and scaled them to a larger, higher-stakes event.</p>
         <figure class="shot"><svg class="diagram" viewBox="0 0 704 86" role="img" aria-label="Zae debut platform flow: RSVP, roster reconciliation, QR pass emails, offline check-in, and a locked live log.">
@@ -597,7 +677,8 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
           <div class="io"><span class="k">OUT</span><span class="verdict">✓ Checked in — household “B—”, 3 of 3 seated · 7:42 PM</span><br><span class="fine" style="margin-top:4px">A second scan is refused (append-only lock); runs offline and syncs when signal returns.</span></div>
           <p class="fine">Example from the live debut platform; guest names anonymised.</p>
         </div>
-      </div>
+      
+        </details></div>
     </article>
 
     <p class="also" style="margin:8px 0 36px">Also in build (labelled honestly, not yet shipped): a "Vault Brain" that answers questions over my whole notes repo via Telegram, an autonomous ops agent that fixes small automation issues within hard limits, and a GPT↔Claude relay that hands work between models behind a spend cap and approval gate.</p>
@@ -609,13 +690,15 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Context</span>A prototype I built on my own with sample data, for a construction-tech brief. Not a deployed client system.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">Problem</span>The brief wanted three AI "employee" bots — operations, contract admin and finance — that could draft work but never act unsupervised, keep each client's data separate, and leave every money decision to a person.</p>
         <p><span class="label">What I built</span>A multi-agent system: three bots and a human approval queue behind a private hub. Contract Admin checks a request belongs to the right client, runs a budget check, and drafts a purchase order saved as pending; Finance reviews and recommends; a person approves or rejects, and every action is written to an audit log. Client separation is enforced on every record, and approval and bank actions are gated so a bot can draft but never approve or pay.</p>
         <p class="also">What I learned: a language model repeats whatever framing the data hands it, so the figures are computed in code and the model is forbidden to infer. It drafts; a human decides.</p>
         <ol class="flow">
           <li>Request</li><li class="hl">Client check</li><li>Budget check in code</li><li>Draft PO, pending</li><li>Human approval</li><li>Audit log</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
 
     <article class="case">
@@ -625,13 +708,15 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
       <div class="body">
         <p><span class="label">Context</span>A self-initiated build for my own event business, Estudyo Digital.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
         <p><span class="label">Problem</span>An event that needed more than a paper invitation — a themed, end-to-end guest flow from invite to keepsake, and a system I could reuse for future events instead of a one-off.</p>
         <p><span class="label">What I built</span>A multi-page "airline" platform. Guests open a sealed digital invitation, RSVP to confirm their seat, and get a generated boarding pass saved to their phone and emailed automatically. Around that core: a day-of check-in page, a guest message collector, a cargo manifest, an in-browser game, and a post-event gallery with music. Static front-end pages over an automation backend that captures RSVPs and sends the passes.</p>
         <p class="also">The reuse paid off: the check-in and message systems became the templates now running a larger 18th-birthday debut.</p>
         <ol class="flow">
           <li>Sealed invite</li><li class="hl">RSVP</li><li>Boarding pass</li><li>Emailed pass</li><li>Day-of check-in</li>
         </ol>
-      </div>
+      
+        </details></div>
     </article>
   </section>
 
@@ -654,7 +739,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
     <h2>Experience</h2>
     <p class="sec-intro">Four years at an international tour operator, working remotely from the Philippines — plus the systems I build and run for my own studio.</p>
     <div class="stack-row">
-      <h3>Business Process and Automation Manager<br><span class="also">Also titled Tech Backend Manager. International tour operator · Sep 2022 – Nov 2026.</span></h3>
+      <h3 aria-label="Business Process and Automation Manager — also titled Tech Backend Manager. International tour operator, September 2022 to November 2026.">Business Process and Automation Manager<br><span class="also">Also titled Tech Backend Manager. International tour operator · Sep 2022 – Nov 2026.</span></h3>
       <div>
         <p style="margin:0 0 12px">Owned and maintained the company's automation layer: 50+ Make.com scenarios (many since migrated to n8n), a large library of n8n workflows, Monday.com boards and automations, and the integrations that connect the booking platform, Slack, Google Sheets and BigQuery.</p>
         <p style="margin:0 0 12px">Turned requests from non-technical teams into running systems, from month-end supplier payments for finance to offboarding flows for HR to booking investigations for operations.</p>
@@ -662,7 +747,7 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
       </div>
     </div>
     <div class="stack-row">
-      <h3>Owner, Estudyo Digital<br><span class="also">Event studio — photobooth &amp; event photography. Pila, Laguna.</span></h3>
+      <h3 aria-label="Owner, Estudyo Digital — event studio: photobooth and event photography, Pila, Laguna.">Owner, Estudyo Digital<br><span class="also">Event studio — photobooth &amp; event photography. Pila, Laguna.</span></h3>
       <div>
         <p style="margin:0 0 12px">Run my own studio end to end and build the systems behind it. The core is a reusable event platform: sealed digital invitations, RSVP, generated QR boarding passes, offline-capable day-of check-in and guest-message collection — reused across real events, including a ~130-guest 18th-birthday debut.</p>
         <p style="margin:0 0 12px">Built the back office too: booking and confirmation automations (migrated from Make.com to n8n) and an internal ops backend for time-in, payroll and bookings, with scheduled backups and syncing.</p>
@@ -792,4 +877,50 @@ h2 { font-family: var(--f-display); font-weight: 650; font-size: clamp(1.5rem, 3
 })();
 </script>
 
+
+<script>
+(function(){
+  // scroll progress bar
+  var bar = document.querySelector('.progress span');
+  var top = document.querySelector('.top');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = (h.scrollHeight - h.clientHeight) || 1;
+    var pct = Math.min(Math.max(h.scrollTop / max, 0), 1) * 100;
+    if (bar) bar.style.width = pct + '%';
+    if (top) top.classList.toggle('stuck', h.scrollTop > 4);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // scroll-spy on nav
+  var links = {};
+  [].forEach.call(document.querySelectorAll('.top nav a[href^="#"]'), function(a){
+    links[a.getAttribute('href').slice(1)] = a;
+  });
+  var ids = Object.keys(links);
+  if (ids.length && 'IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        ids.forEach(function(id){ if (links[id]) links[id].classList.remove('active'); });
+        var a = links[en.target.id]; if (a) a.classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    ids.forEach(function(id){ var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
+  // animate CAE pipeline only while on screen
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var caes = document.querySelectorAll('.cae');
+    if (caes.length) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.target.classList.toggle('anim-on', en.isIntersecting); });
+      }, { threshold: 0.25 });
+      [].forEach.call(caes, function(c){ io.observe(c); });
+    }
+  }
+})();
+</script>
 </body></html>
