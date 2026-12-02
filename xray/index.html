@@ -112,6 +112,13 @@ textarea::placeholder { color: #5E6F68; }
 .n .dt { font-size: .82rem; color: var(--muted); line-height: 1.4; margin: 0; }
 .n .nd { margin: 8px 0 0; padding-top: 7px; border-top: 1px dashed var(--line); font: .68rem/1.4 var(--f-mono); color: #B7A27A; }
 .n .nd b { color: var(--brand); font-weight: 500; }
+.n .who { margin-left: auto; font: 600 .6rem var(--f-mono); letter-spacing: .08em; padding: 2px 7px; border-radius: 99px; border: 1px solid currentColor; }
+.n .who.w-ai { color: #B9A9FF; }
+.n .who.w-code { color: var(--accent); }
+.n .who.w-human { color: var(--brand); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 6px 0 0; font: .7rem var(--f-mono); color: var(--muted); }
+.legend span b { font-weight: 600; }
+.legend .w-ai b { color: #B9A9FF; } .legend .w-code b { color: var(--accent); } .legend .w-human b { color: var(--brand); }
 .n.trigger { border-color: rgba(52,192,138,.55); }
 .flow.many .n { min-width: 100px; padding: 10px 10px 12px; }
 .flow.many .n .lb { font-size: .9rem; }
@@ -227,6 +234,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
           <p id="rsum"></p>
         </div>
         <div class="stats" id="stats"></div>
+      <div class="legend" id="legend"></div>
       </div>
 
       <p class="fine" style="margin:0 0 12px">An AI-generated first pass from your description, not a quote or a guarantee. Before building anything, I confirm every tool, account, cost and limit with you.</p>
@@ -300,7 +308,7 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
   var OWNER = '';
   try { var q = new URLSearchParams(location.search).get('owner'); if (q) { localStorage.setItem('xray_owner', q); history.replaceState(null, '', location.pathname); } OWNER = localStorage.getItem('xray_owner') || ''; } catch (e) {}
   var ICON = { trigger: '⚡', action: '▸', ai: '✦', decision: '◇', human: '☺', alert: '!', store: '▤' };
-  var SAMPLE = {"title": "Airbnb bookings to tracker with reminders", "summary": "Tracks Airbnb bookings from the calendar feed, flags clashes, and reminds the caretaker the day before check-in.", "complexity": "medium", "nodes": [{"label": "Airbnb calendar check", "tool": "Airbnb iCal", "kind": "trigger", "detail": "Checks the calendar feed for newly booked dates", "needs": "iCal link; dates only, no guest details"}, {"label": "Read booking email", "tool": "Gmail", "kind": "ai", "detail": "Pulls guest name and dates from Airbnb's confirmation email", "needs": ""}, {"label": "Log the booking", "tool": "Google Sheets", "kind": "store", "detail": "Adds dates, guest and source as one row", "needs": ""}, {"label": "Check for clashes", "tool": "Google Sheets", "kind": "decision", "detail": "Flags two bookings on the same night", "needs": ""}, {"label": "Send house rules", "tool": "Airbnb scheduled messages", "kind": "action", "detail": "Airbnb sends the rules to every confirmed guest", "needs": "Built into Airbnb; set once"}, {"label": "Remind caretaker", "tool": "Telegram bot", "kind": "alert", "detail": "Messages the caretaker the day before check-in", "needs": ""}], "breaks": [{"node": 1, "risk": "Email format changes and the guest name comes back empty", "fix": "Hold the row and alert you instead of saving blanks", "note": "An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."}, {"node": 3, "risk": "Calendar and email show dates in different formats", "fix": "Convert every date to one format before comparing", "note": "A product name looked identical in two systems, but one had a hidden code in front, so a rule never matched. Now I test with a real value from each system."}, {"node": 5, "risk": "Reminder fires on the wrong day around midnight", "fix": "Work out check-in day in Manila time only", "note": ""}], "checks": ["Make a test booking and compare the sheet row", "Book two guests on one night and confirm the flag", "Confirm the caretaker gets one reminder, the day before"]};
+  var SAMPLE = {"title": "Customer email triage with Shopify lookup", "summary": "Classifies incoming customer emails, pulls order details from Shopify, and routes replies or alerts automatically.", "complexity": "medium", "nodes": [{"label": "New customer email", "tool": "Email", "kind": "trigger", "detail": "Captures each new customer email as it arrives", "needs": "Assumes one support inbox connected by API"}, {"label": "Classify and extract", "tool": "AI", "kind": "ai", "detail": "Reads email, tags intent, pulls order number", "needs": "Flags low-confidence reads for human review"}, {"label": "Look up order", "tool": "Shopify", "kind": "action", "detail": "Finds order status, items, and customer by number", "needs": "Assumes order number or email matches Shopify record"}, {"label": "Route by category", "tool": "Code", "kind": "decision", "detail": "Splits status requests from refunds, exchanges, anger, wholesale", "needs": ""}, {"label": "Send status reply", "tool": "Email", "kind": "action", "detail": "Replies with order status using Shopify data", "needs": "AI drafts wording only; facts come from Shopify"}, {"label": "Review refunds and complaints", "tool": "Shopify", "kind": "human", "detail": "Decides refund, exchange, or reply to upset customers", "needs": ""}, {"label": "Alert team on urgent", "tool": "Email", "kind": "alert", "detail": "Notifies team when customer is angry or wholesale", "needs": ""}], "breaks": [{"node": 0, "risk": "Out-of-office auto-replies could re-trigger the flow endlessly", "fix": "Filter out emails with auto-reply headers before processing", "note": "I keep automatic retries off on email sends, because a retry after a timeout can send the same email twice."}, {"node": 1, "risk": "AI may misread intent or extract wrong order number", "fix": "Route low-confidence classifications to the human review queue", "note": "An AI step once came back empty and a blank message went out. Now an empty AI answer is flagged and held instead of sent."}, {"node": 2, "risk": "Order number formats in email may differ from Shopify", "fix": "Normalize order number format before matching in Shopify", "note": ""}], "checks": ["Test with real angry, refund, and wholesale emails", "Verify order lookup matches the correct Shopify order", "Confirm urgent or angry emails alert the team quickly"]};
 
   function note(t) { var n = $('notice'); n.textContent = t || ''; n.classList.toggle('on', !!t); }
   ta.addEventListener('input', function () { $('count').textContent = ta.value.length + ' / 1500'; note(''); });
@@ -342,6 +350,8 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     [[bp.nodes.length, 'steps'], [Object.keys(tools).length, 'tools'], [bp.breaks.length, 'break points'], [bp.complexity, 'build']].forEach(function (p) {
       var s = el('span', 'stat'); var b = el('b', null, String(p[0])); s.appendChild(b); s.appendChild(document.createTextNode(' ' + p[1])); st.appendChild(s);
     });
+    var cnt = { ai: 0, code: 0, human: 0 }; bp.nodes.forEach(function (n) { cnt[n.kind === 'ai' ? 'ai' : (n.kind === 'human' ? 'human' : 'code')]++; });
+    var lg = $('legend'); if (lg) { lg.innerHTML = ''; [['CODE', cnt.code, 'w-code', 'rules and integrations, cheap and exact'], ['AI', cnt.ai, 'w-ai', 'only where language or judgment is needed'], ['HUMAN', cnt.human, 'w-human', 'only for money, people or doubt']].forEach(function (x) { var sp = el('span', x[2]); sp.appendChild(el('b', null, x[0] + ' ' + x[1])); sp.appendChild(document.createTextNode(' · ' + x[3])); lg.appendChild(sp); }); }
     var flow = $('flow'); flow.innerHTML = ''; flow.classList.toggle('many', bp.nodes.length > 5);
     var brk = $('brk'); brk.innerHTML = ''; var chk = $('chk'); chk.innerHTML = '';
     $('stage').classList.remove('sweeping');
@@ -351,9 +361,10 @@ footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--m
     bp.nodes.forEach(function (n, i) {
       if (i) flow.appendChild(el('div', 'link'));
       var d = el('div', 'n ' + n.kind);
-      var k = el('div', 'k'); var ic = el('i', null, ICON[n.kind] || '▸'); k.appendChild(ic); k.appendChild(document.createTextNode(n.kind));
+      var k = el('div', 'k'); var ic = el('i', null, ICON[n.kind] || '▸'); k.appendChild(ic); if (n.kind !== 'ai' && n.kind !== 'human') k.appendChild(document.createTextNode(n.kind));
+      var w = n.kind === 'ai' ? 'ai' : (n.kind === 'human' ? 'human' : 'code'); k.appendChild(el('span', 'who w-' + w, w === 'ai' ? 'AI' : (w === 'human' ? 'HUMAN' : 'CODE')));
       d.appendChild(k); d.appendChild(el('div', 'tool', n.tool)); d.appendChild(el('p', 'lb', n.label)); d.appendChild(el('p', 'dt', n.detail));
-      if (n.needs) { var nd = el('p', 'nd'); nd.appendChild(el('b', null, 'Needs: ')); nd.appendChild(document.createTextNode(n.needs)); d.appendChild(nd); }
+      if (n.needs) { var asm = /^assumes\b/i.test(n.needs); var nd = el('p', 'nd'); nd.appendChild(el('b', null, asm ? 'Assumes: ' : 'Needs: ')); nd.appendChild(document.createTextNode(asm ? n.needs.replace(/^assumes\s*/i, '') : n.needs)); d.appendChild(nd); }
       d.appendChild(el('span', 'badge'));
       flow.appendChild(d); nodes.push(d);
     });
