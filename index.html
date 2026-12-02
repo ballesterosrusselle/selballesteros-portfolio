@@ -288,8 +288,8 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
     <span class="name">Sel Ballesteros</span>
     <nav aria-label="Sections">
       <a href="/xray/" style="color:var(--accent)">X-ray ✦</a>
-      <a href="#work">Work</a>
       <a href="#self">Self-built</a>
+      <a href="#work">Work</a>
       <a href="#make">Make.com</a>
       <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
@@ -356,174 +356,6 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
       <li class="tl-step hl"><span class="tl-n">3</span><h3>Verify the data</h3><p>Check the actual values at every step, not the green checkmark. A run can report success while silently dropping records.</p></li>
       <li class="tl-step"><span class="tl-n">4</span><h3>Monitor</h3><p>A watchdog keeps checking after launch — missed schedules, errors, stale sources — and alerts me before anyone notices.</p></li>
     </ol>
-  </section>
-
-  <section id="work">
-    <h2>Selected work</h2>
-    <p class="sec-intro">Built for a tour operator running multi-city tours, cooking classes and OTA distribution. Client names, figures and internal screens are withheld.</p>
-
-    <article class="case">
-      <div>
-        <h3>Monthly performance snapshots</h3>
-        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>BigQuery</li><li>Google Sheets</li><li>Slack</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Team leads wanted regular numbers on reviews, sales, merchandise and upgrades, but the data lived across Monday boards, a warehouse and several sheets.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A monthly pipeline that joins the three sources across a five-layer team structure and posts to each team's Slack channel. It picks one of three message templates (standard tour, cooking class, single-tour destination), unifies four cooking class types, and ranks city-level sales leaderboards where team-level attribution was not possible.</p>
-        <ol class="flow">
-          <li>Monthly schedule</li><li>Monday + BigQuery + Sheets</li><li class="hl">Roll up by team layer</li><li>Choose template</li><li>Slack post</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Partner settlements and invoicing</h3>
-        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>Google Sheets</li><li>Excel export</li><li>Email</li><li>BigQuery</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Month-end statements for partners and suppliers were assembled by hand, and every correction meant redoing the summary.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>On the first of each month, a workflow pulls the previous cycle's bookings, totals them per partner, applies manual adjustments from a sheet, and files the result on a Monday.com board. It builds a spreadsheet and Excel breakdown and emails the partner with a response link to confirm or dispute. Promo-code partners run through a second stream, adjustment problems raise an alert, and a corrected summary can be re-sent through one generic webhook. A companion invoice flow handles disputed and approved states, confirmation and upload.</p>
-        <ol class="flow">
-          <li>1st of month</li><li>Pull bookings</li><li class="hl">Total per partner</li><li>Apply adjustments</li><li>Sheet + Excel breakdown</li><li>Email: confirm or dispute</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Review ingestion across platforms</h3>
-        <ul class="tags"><li>n8n</li><li>Partner APIs</li><li>Monday.com</li><li>LLM</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Reviews arrived on several marketplaces, each with its own format and account, and replies were written from scratch.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>Pipelines that pull reviews from each platform, remove duplicates, match them to the right guide, draft a reply, and write everything to one unified Monday.com board. Reviews under five stars follow a separate path.</p>
-        <ol class="flow">
-          <li>Platform APIs</li><li>De-duplicate</li><li class="hl">Match guide</li><li>Draft reply</li><li>Unified board</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Offboarding and HR automation</h3>
-        <ul class="tags"><li>Make.com</li><li>Monday.com</li><li>Forms</li><li>GraphQL</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Offboarding steps lived in email threads and memory, and HR depended on someone technical for every change.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A Monday.com offboarding board driven by a Make scenario. A submitted form triggers the notice email and creates the board with its checklist. I made the logic readable enough that HR can ask for changes directly, and tested edits on a copy of the scenario before touching the live one. I also wrote plain-English documentation of recruitment, onboarding and offboarding scenarios for a leadership presentation.</p>
-        <ol class="flow">
-          <li>HR form</li><li class="hl">Make scenario</li><li>Notice email</li><li>Offboarding board</li><li>Checklist groups</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Google review replies across a dozen business profiles</h3>
-        <ul class="tags"><li>n8n</li><li>Google Business Profile API</li><li>Monday.com GraphQL</li><li>LLM</li><li>Slack</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Replying to Google reviews meant checking each business profile by hand. Reviews with a star rating but no text, and reviews logged but never answered, slipped through.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>One hourly poller that replaced a separate workflow per location. It reads the list of live locations from a Monday.com board, so adding a location means adding a row. A shared review agent removes duplicates against the board, logs each review, decides whether it needs a reply (including star-only reviews), drafts one with an LLM, posts it through the Google API, and writes the outcome back to the board and Slack. Every failure branch raises a Slack alert.</p>
-        <p class="also">Debugging worth noting: I traced a silent loss of items (50 in, 34 out) to a built-in node that batched many lookups into one call, and a sub-workflow that returned only its last branch. I replaced both with direct API calls and an explicit merge step.</p>
-        <ol class="flow">
-          <li>Hourly schedule</li><li>Live locations from Monday</li><li>Fetch reviews</li><li class="hl">De-duplicate + log</li><li>LLM drafts reply</li><li>Post to Google</li><li>Outcome to board + Slack</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Automatic offer re-apply on bookings</h3>
-        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Booking API</li><li>Slack</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>When a sales channel removed a discount from an existing booking, someone had to notice and re-apply it by hand.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A webhook receives every booking update, checks whether an offer was removed, matches it to the right internal offer, and re-applies it through the booking API. Slack gets a summary of what changed. A discount with no internal match stops and raises an alert instead of guessing, with instructions for the fix.</p>
-        <ol class="flow">
-          <li>Booking update webhook</li><li>Offer removed?</li><li class="hl">Match internal offer</li><li>Re-apply via API</li><li>Slack summary</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Daily tour reminders for guides and hosts</h3>
-        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>Slack Block Kit</li><li>Google Sheets</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Guides and hosts needed a dependable heads-up about the next day's tours, without checking a scheduling board.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>At 8 PM local time, a workflow pulls tomorrow's tours from the scheduling board, skips cancelled ones, and splits multiple guides and hosts. It matches each person to a private Slack channel from a directory sheet, tags them by looking up their Slack account by email, and sends one message per person, sorted by time, even when they have several tours. Each message says plainly that pax can still change, and warns when a tour shows zero pax. I migrated it from Make to n8n.</p>
-        <ol class="flow">
-          <li>Daily 8 PM</li><li>Tomorrow's tours</li><li>Skip cancelled</li><li class="hl">Match to directory</li><li>Tag in Slack</li><li>One message per person</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Slack bot that explains what happened to a booking</h3>
-        <ul class="tags"><li>n8n</li><li>Slack API</li><li>LLM</li><li>Data tables</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>When a guide, price or balance changed on a booking, the reason sat in a long audit log that only a few people could read. Support and ops waited on the tech team for every answer.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>Anyone mentions the bot with a booking reference and a question. It reads the booking's full history without any ability to change it, parses every entry, and replies in the thread with the cause. Follow-up questions continue in the same thread without another mention. I extended the same pattern to product and promotion logs.</p>
-        <p class="also">Design choice: strictly read-only, so the bot can explain a booking but can never alter one.</p>
-        <ol class="flow">
-          <li>@mention in Slack</li><li>Extract booking ref</li><li class="hl">Read-only log fetch</li><li>Parse history</li><li>LLM explains cause</li><li>Threaded reply</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Review Desk, a web app in front of a fragile spreadsheet</h3>
-        <ul class="tags"><li>n8n webhooks</li><li>Web app</li><li>Google Sheets</li><li>OpenAI</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Customer reviews from several platforms were logged by editing a shared Google Sheet by hand. Rows could be overwritten and low ratings were logged without evidence.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A small web app for logging reviews. Each entry is validated on save, and anything under five stars needs a screenshot. An LLM call suggests whether a complaint is about the guide or something else. Edits go into a queue and a writer workflow flushes it into the sheet every minute, while a snapshot copied every 10 minutes keeps the app fast. Direct edit access to the sheet was removed.</p>
-        <ol class="flow">
-          <li>Web app</li><li class="hl">Save webhook + validation</li><li>Edit queue</li><li>Writer, every 1 min</li><li>Sheet</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Booking balance alerts</h3>
-        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Slack</li><li>Data tables</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Overpaid or part-paid bookings were found late, often only at reconciliation time.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A watcher that posts to Slack when a booking's balance goes off or changes, and replies in the same thread once it returns to zero. It combines a webhook queue, a 5-minute check and a daily sweep so a missed event cannot hide a problem. A companion batch job read each flagged booking's log and stored the cause.</p>
-        <p class="also">Related data work: recovered 444 bookings missing from the master sheet by looking them up directly in the booking API and appending what it found.</p>
-        <ol class="flow">
-          <li>Webhook queue</li><li>5-min check</li><li>Daily sweep</li><li class="hl">Compare to known balance</li><li>Slack alert</li><li>Thread reply when settled</li>
-        </ol>
-      
-        </details></div>
-    </article>
   </section>
 
   <section id="self">
@@ -720,6 +552,174 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
         <p class="also">The reuse paid off: the check-in and message systems became the templates now running a larger 18th-birthday debut.</p>
         <ol class="flow">
           <li>Sealed invite</li><li class="hl">RSVP</li><li>Boarding pass</li><li>Emailed pass</li><li>Day-of check-in</li>
+        </ol>
+      
+        </details></div>
+    </article>
+  </section>
+
+  <section id="work">
+    <h2>Selected work</h2>
+    <p class="sec-intro">Built for a tour operator running multi-city tours, cooking classes and OTA distribution. Client names, figures and internal screens are withheld.</p>
+
+    <article class="case">
+      <div>
+        <h3>Monthly performance snapshots</h3>
+        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>BigQuery</li><li>Google Sheets</li><li>Slack</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Team leads wanted regular numbers on reviews, sales, merchandise and upgrades, but the data lived across Monday boards, a warehouse and several sheets.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A monthly pipeline that joins the three sources across a five-layer team structure and posts to each team's Slack channel. It picks one of three message templates (standard tour, cooking class, single-tour destination), unifies four cooking class types, and ranks city-level sales leaderboards where team-level attribution was not possible.</p>
+        <ol class="flow">
+          <li>Monthly schedule</li><li>Monday + BigQuery + Sheets</li><li class="hl">Roll up by team layer</li><li>Choose template</li><li>Slack post</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Partner settlements and invoicing</h3>
+        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>Google Sheets</li><li>Excel export</li><li>Email</li><li>BigQuery</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Month-end statements for partners and suppliers were assembled by hand, and every correction meant redoing the summary.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>On the first of each month, a workflow pulls the previous cycle's bookings, totals them per partner, applies manual adjustments from a sheet, and files the result on a Monday.com board. It builds a spreadsheet and Excel breakdown and emails the partner with a response link to confirm or dispute. Promo-code partners run through a second stream, adjustment problems raise an alert, and a corrected summary can be re-sent through one generic webhook. A companion invoice flow handles disputed and approved states, confirmation and upload.</p>
+        <ol class="flow">
+          <li>1st of month</li><li>Pull bookings</li><li class="hl">Total per partner</li><li>Apply adjustments</li><li>Sheet + Excel breakdown</li><li>Email: confirm or dispute</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Review ingestion across platforms</h3>
+        <ul class="tags"><li>n8n</li><li>Partner APIs</li><li>Monday.com</li><li>LLM</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Reviews arrived on several marketplaces, each with its own format and account, and replies were written from scratch.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>Pipelines that pull reviews from each platform, remove duplicates, match them to the right guide, draft a reply, and write everything to one unified Monday.com board. Reviews under five stars follow a separate path.</p>
+        <ol class="flow">
+          <li>Platform APIs</li><li>De-duplicate</li><li class="hl">Match guide</li><li>Draft reply</li><li>Unified board</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Offboarding and HR automation</h3>
+        <ul class="tags"><li>Make.com</li><li>Monday.com</li><li>Forms</li><li>GraphQL</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Offboarding steps lived in email threads and memory, and HR depended on someone technical for every change.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A Monday.com offboarding board driven by a Make scenario. A submitted form triggers the notice email and creates the board with its checklist. I made the logic readable enough that HR can ask for changes directly, and tested edits on a copy of the scenario before touching the live one. I also wrote plain-English documentation of recruitment, onboarding and offboarding scenarios for a leadership presentation.</p>
+        <ol class="flow">
+          <li>HR form</li><li class="hl">Make scenario</li><li>Notice email</li><li>Offboarding board</li><li>Checklist groups</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Google review replies across a dozen business profiles</h3>
+        <ul class="tags"><li>n8n</li><li>Google Business Profile API</li><li>Monday.com GraphQL</li><li>LLM</li><li>Slack</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Replying to Google reviews meant checking each business profile by hand. Reviews with a star rating but no text, and reviews logged but never answered, slipped through.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>One hourly poller that replaced a separate workflow per location. It reads the list of live locations from a Monday.com board, so adding a location means adding a row. A shared review agent removes duplicates against the board, logs each review, decides whether it needs a reply (including star-only reviews), drafts one with an LLM, posts it through the Google API, and writes the outcome back to the board and Slack. Every failure branch raises a Slack alert.</p>
+        <p class="also">Debugging worth noting: I traced a silent loss of items (50 in, 34 out) to a built-in node that batched many lookups into one call, and a sub-workflow that returned only its last branch. I replaced both with direct API calls and an explicit merge step.</p>
+        <ol class="flow">
+          <li>Hourly schedule</li><li>Live locations from Monday</li><li>Fetch reviews</li><li class="hl">De-duplicate + log</li><li>LLM drafts reply</li><li>Post to Google</li><li>Outcome to board + Slack</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Automatic offer re-apply on bookings</h3>
+        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Booking API</li><li>Slack</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>When a sales channel removed a discount from an existing booking, someone had to notice and re-apply it by hand.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A webhook receives every booking update, checks whether an offer was removed, matches it to the right internal offer, and re-applies it through the booking API. Slack gets a summary of what changed. A discount with no internal match stops and raises an alert instead of guessing, with instructions for the fix.</p>
+        <ol class="flow">
+          <li>Booking update webhook</li><li>Offer removed?</li><li class="hl">Match internal offer</li><li>Re-apply via API</li><li>Slack summary</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Daily tour reminders for guides and hosts</h3>
+        <ul class="tags"><li>n8n</li><li>Monday.com</li><li>Slack Block Kit</li><li>Google Sheets</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Guides and hosts needed a dependable heads-up about the next day's tours, without checking a scheduling board.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>At 8 PM local time, a workflow pulls tomorrow's tours from the scheduling board, skips cancelled ones, and splits multiple guides and hosts. It matches each person to a private Slack channel from a directory sheet, tags them by looking up their Slack account by email, and sends one message per person, sorted by time, even when they have several tours. Each message says plainly that pax can still change, and warns when a tour shows zero pax. I migrated it from Make to n8n.</p>
+        <ol class="flow">
+          <li>Daily 8 PM</li><li>Tomorrow's tours</li><li>Skip cancelled</li><li class="hl">Match to directory</li><li>Tag in Slack</li><li>One message per person</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Slack bot that explains what happened to a booking</h3>
+        <ul class="tags"><li>n8n</li><li>Slack API</li><li>LLM</li><li>Data tables</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>When a guide, price or balance changed on a booking, the reason sat in a long audit log that only a few people could read. Support and ops waited on the tech team for every answer.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>Anyone mentions the bot with a booking reference and a question. It reads the booking's full history without any ability to change it, parses every entry, and replies in the thread with the cause. Follow-up questions continue in the same thread without another mention. I extended the same pattern to product and promotion logs.</p>
+        <p class="also">Design choice: strictly read-only, so the bot can explain a booking but can never alter one.</p>
+        <ol class="flow">
+          <li>@mention in Slack</li><li>Extract booking ref</li><li class="hl">Read-only log fetch</li><li>Parse history</li><li>LLM explains cause</li><li>Threaded reply</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Review Desk, a web app in front of a fragile spreadsheet</h3>
+        <ul class="tags"><li>n8n webhooks</li><li>Web app</li><li>Google Sheets</li><li>OpenAI</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Customer reviews from several platforms were logged by editing a shared Google Sheet by hand. Rows could be overwritten and low ratings were logged without evidence.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A small web app for logging reviews. Each entry is validated on save, and anything under five stars needs a screenshot. An LLM call suggests whether a complaint is about the guide or something else. Edits go into a queue and a writer workflow flushes it into the sheet every minute, while a snapshot copied every 10 minutes keeps the app fast. Direct edit access to the sheet was removed.</p>
+        <ol class="flow">
+          <li>Web app</li><li class="hl">Save webhook + validation</li><li>Edit queue</li><li>Writer, every 1 min</li><li>Sheet</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Booking balance alerts</h3>
+        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Slack</li><li>Data tables</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Overpaid or part-paid bookings were found late, often only at reconciliation time.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A watcher that posts to Slack when a booking's balance goes off or changes, and replies in the same thread once it returns to zero. It combines a webhook queue, a 5-minute check and a daily sweep so a missed event cannot hide a problem. A companion batch job read each flagged booking's log and stored the cause.</p>
+        <p class="also">Related data work: recovered 444 bookings missing from the master sheet by looking them up directly in the booking API and appending what it found.</p>
+        <ol class="flow">
+          <li>Webhook queue</li><li>5-min check</li><li>Daily sweep</li><li class="hl">Compare to known balance</li><li>Slack alert</li><li>Thread reply when settled</li>
         </ol>
       
         </details></div>
