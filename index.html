@@ -364,56 +364,6 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 
     <article class="case">
       <div>
-        <h3>Slack bot that explains what happened to a booking</h3>
-        <ul class="tags"><li>n8n</li><li>Slack API</li><li>LLM</li><li>Data tables</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>When a guide, price or balance changed on a booking, the reason sat in a long audit log that only a few people could read. Support and ops waited on the tech team for every answer.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>Anyone mentions the bot with a booking reference and a question. It reads the booking's full history without any ability to change it, parses every entry, and replies in the thread with the cause. Follow-up questions continue in the same thread without another mention. I extended the same pattern to product and promotion logs.</p>
-        <p class="also">Design choice: strictly read-only, so the bot can explain a booking but can never alter one.</p>
-        <ol class="flow">
-          <li>@mention in Slack</li><li>Extract booking ref</li><li class="hl">Read-only log fetch</li><li>Parse history</li><li>LLM explains cause</li><li>Threaded reply</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Review Desk, a web app in front of a fragile spreadsheet</h3>
-        <ul class="tags"><li>n8n webhooks</li><li>Web app</li><li>Google Sheets</li><li>OpenAI</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Customer reviews from several platforms were logged by editing a shared Google Sheet by hand. Rows could be overwritten and low ratings were logged without evidence.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A small web app for logging reviews. Each entry is validated on save, and anything under five stars needs a screenshot. An LLM call suggests whether a complaint is about the guide or something else. Edits go into a queue and a writer workflow flushes it into the sheet every minute, while a snapshot copied every 10 minutes keeps the app fast. Direct edit access to the sheet was removed.</p>
-        <ol class="flow">
-          <li>Web app</li><li class="hl">Save webhook + validation</li><li>Edit queue</li><li>Writer, every 1 min</li><li>Sheet</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Booking balance alerts</h3>
-        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Slack</li><li>Data tables</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Overpaid or part-paid bookings were found late, often only at reconciliation time.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A watcher that posts to Slack when a booking's balance goes off or changes, and replies in the same thread once it returns to zero. It combines a webhook queue, a 5-minute check and a daily sweep so a missed event cannot hide a problem. A companion batch job read each flagged booking's log and stored the cause.</p>
-        <p class="also">Related data work: recovered 444 bookings missing from the master sheet by looking them up directly in the booking API and appending what it found.</p>
-        <ol class="flow">
-          <li>Webhook queue</li><li>5-min check</li><li>Daily sweep</li><li class="hl">Compare to known balance</li><li>Slack alert</li><li>Thread reply when settled</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
         <h3>Monthly performance snapshots</h3>
         <ul class="tags"><li>n8n</li><li>Monday.com</li><li>BigQuery</li><li>Google Sheets</li><li>Slack</li></ul>
       </div>
@@ -430,22 +380,6 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 
     <article class="case">
       <div>
-        <h3>Review ingestion across platforms</h3>
-        <ul class="tags"><li>n8n</li><li>Partner APIs</li><li>Monday.com</li><li>LLM</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Reviews arrived on several marketplaces, each with its own format and account, and replies were written from scratch.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>Pipelines that pull reviews from each platform, remove duplicates, match them to the right guide, draft a reply, and write everything to one unified Monday.com board. Reviews under five stars follow a separate path.</p>
-        <ol class="flow">
-          <li>Platform APIs</li><li>De-duplicate</li><li class="hl">Match guide</li><li>Draft reply</li><li>Unified board</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
         <h3>Partner settlements and invoicing</h3>
         <ul class="tags"><li>n8n</li><li>Monday.com</li><li>Google Sheets</li><li>Excel export</li><li>Email</li><li>BigQuery</li></ul>
       </div>
@@ -455,6 +389,22 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
         <p><span class="label">What I built</span>On the first of each month, a workflow pulls the previous cycle's bookings, totals them per partner, applies manual adjustments from a sheet, and files the result on a Monday.com board. It builds a spreadsheet and Excel breakdown and emails the partner with a response link to confirm or dispute. Promo-code partners run through a second stream, adjustment problems raise an alert, and a corrected summary can be re-sent through one generic webhook. A companion invoice flow handles disputed and approved states, confirmation and upload.</p>
         <ol class="flow">
           <li>1st of month</li><li>Pull bookings</li><li class="hl">Total per partner</li><li>Apply adjustments</li><li>Sheet + Excel breakdown</li><li>Email: confirm or dispute</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Review ingestion across platforms</h3>
+        <ul class="tags"><li>n8n</li><li>Partner APIs</li><li>Monday.com</li><li>LLM</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Reviews arrived on several marketplaces, each with its own format and account, and replies were written from scratch.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>Pipelines that pull reviews from each platform, remove duplicates, match them to the right guide, draft a reply, and write everything to one unified Monday.com board. Reviews under five stars follow a separate path.</p>
+        <ol class="flow">
+          <li>Platform APIs</li><li>De-duplicate</li><li class="hl">Match guide</li><li>Draft reply</li><li>Unified board</li>
         </ol>
       
         </details></div>
@@ -527,15 +477,49 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 
     <article class="case">
       <div>
-        <h3>Multi-agent customer service design</h3>
-        <ul class="tags"><li>n8n</li><li>Twilio</li><li>Dialpad</li><li>ElevenLabs</li></ul>
+        <h3>Slack bot that explains what happened to a booking</h3>
+        <ul class="tags"><li>n8n</li><li>Slack API</li><li>LLM</li><li>Data tables</li></ul>
       </div>
       <div class="body">
-        <p><span class="label">Problem</span>Customer questions by phone and text were answered one at a time by staff, including many routine ones.</p>
+        <p><span class="label">Problem</span>When a guide, price or balance changed on a booking, the reason sat in a long audit log that only a few people could read. Support and ops waited on the tech team for every answer.</p>
         <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I designed</span>An architecture for AI agents with a four-tier escalation hierarchy, tying together telephony, voice, SMS, workflow automation and the booking and operations systems, so routine questions are resolved early and complex ones reach a person with context.</p>
+        <p><span class="label">What I built</span>Anyone mentions the bot with a booking reference and a question. It reads the booking's full history without any ability to change it, parses every entry, and replies in the thread with the cause. Follow-up questions continue in the same thread without another mention. I extended the same pattern to product and promotion logs.</p>
+        <p class="also">Design choice: strictly read-only, so the bot can explain a booking but can never alter one.</p>
         <ol class="flow">
-          <li>Inbound call or SMS</li><li class="hl">Tier 1</li><li>Tier 2</li><li>Tier 3</li><li>Tier 4</li>
+          <li>@mention in Slack</li><li>Extract booking ref</li><li class="hl">Read-only log fetch</li><li>Parse history</li><li>LLM explains cause</li><li>Threaded reply</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Review Desk, a web app in front of a fragile spreadsheet</h3>
+        <ul class="tags"><li>n8n webhooks</li><li>Web app</li><li>Google Sheets</li><li>OpenAI</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Customer reviews from several platforms were logged by editing a shared Google Sheet by hand. Rows could be overwritten and low ratings were logged without evidence.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A small web app for logging reviews. Each entry is validated on save, and anything under five stars needs a screenshot. An LLM call suggests whether a complaint is about the guide or something else. Edits go into a queue and a writer workflow flushes it into the sheet every minute, while a snapshot copied every 10 minutes keeps the app fast. Direct edit access to the sheet was removed.</p>
+        <ol class="flow">
+          <li>Web app</li><li class="hl">Save webhook + validation</li><li>Edit queue</li><li>Writer, every 1 min</li><li>Sheet</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Booking balance alerts</h3>
+        <ul class="tags"><li>n8n</li><li>Webhooks</li><li>Slack</li><li>Data tables</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Overpaid or part-paid bookings were found late, often only at reconciliation time.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A watcher that posts to Slack when a booking's balance goes off or changes, and replies in the same thread once it returns to zero. It combines a webhook queue, a 5-minute check and a daily sweep so a missed event cannot hide a problem. A companion batch job read each flagged booking's log and stored the cause.</p>
+        <p class="also">Related data work: recovered 444 bookings missing from the master sheet by looking them up directly in the booking API and appending what it found.</p>
+        <ol class="flow">
+          <li>Webhook queue</li><li>5-min check</li><li>Daily sweep</li><li class="hl">Compare to known balance</li><li>Slack alert</li><li>Thread reply when settled</li>
         </ol>
       
         </details></div>
@@ -545,6 +529,27 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
   <section id="self">
     <h2>Self-built systems</h2>
     <p class="sec-intro">Systems I built and run on my own, outside the day job — labelled honestly as live, in-build or demo. These are where I don't just maintain automations; I architect complete systems end to end, with the approval gates and monitoring they need to be trusted.</p>
+
+    <article class="case">
+      <div>
+        <h3>Explainer-video pipeline</h3>
+        <ul class="tags"><li>Live · my own tooling</li><li>ElevenLabs</li><li>Python</li><li>ffmpeg</li><li>faster-whisper</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Problem</span>Turning one of my systems into a short, honest explainer — for a post or a client — meant editing video by hand, and AI-generated video clips come out blurry and off-brand.</p>
+        <figure class="shot">
+          <video class="vid" controls preload="none" poster="media/xray-poster.jpg" width="1080" height="1350" aria-label="37-second Automation X-ray explainer video: a manual support-inbox process is typed in and the tool draws the full flow, labelling each of 7 steps as Code, AI or Human.">
+            <source src="media/xray-explainer.mp4" type="video/mp4">
+            Your browser can't play this video. See it at <a href="/xray/">selballesteros.com/xray</a>.
+          </video>
+          <figcaption>Sample output: my 37-second Automation X-ray explainer — visuals rendered in code, voiced in my own ElevenLabs voice, captions auto-synced.</figcaption>
+        </figure>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>A repeatable toolkit that turns a script into a finished vertical video: narration in my own cloned voice (ElevenLabs), every visual rendered in code (Python → ffmpeg) so lines stay crisp, and captions auto-synced from word-level timings (faster-whisper). The facts shown come straight from a real tool run, not mock-ups.</p>
+        <p class="also">Design choice: no AI video clips — motion graphics are drawn in code, so nothing softens, smears or glitches. AI is used only for the voice.</p>
+        </details>
+      </div>
+    </article>
 
     <article class="case">
       <div>
@@ -595,27 +600,6 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
           </div>
           <p class="fine">Real posts from a live search; the draft is produced by the same model and prompt the engine runs, shown as an example.</p>
         </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div>
-        <h3>Explainer-video pipeline</h3>
-        <ul class="tags"><li>Live · my own tooling</li><li>ElevenLabs</li><li>Python</li><li>ffmpeg</li><li>faster-whisper</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Problem</span>Turning one of my systems into a short, honest explainer — for a post or a client — meant editing video by hand, and AI-generated video clips come out blurry and off-brand.</p>
-        <figure class="shot">
-          <video class="vid" controls preload="none" poster="media/xray-poster.jpg" width="1080" height="1350" aria-label="37-second Automation X-ray explainer video: a manual support-inbox process is typed in and the tool draws the full flow, labelling each of 7 steps as Code, AI or Human.">
-            <source src="media/xray-explainer.mp4" type="video/mp4">
-            Your browser can't play this video. See it at <a href="/xray/">selballesteros.com/xray</a>.
-          </video>
-          <figcaption>Sample output: my 37-second Automation X-ray explainer — visuals rendered in code, voiced in my own ElevenLabs voice, captions auto-synced.</figcaption>
-        </figure>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">What I built</span>A repeatable toolkit that turns a script into a finished vertical video: narration in my own cloned voice (ElevenLabs), every visual rendered in code (Python → ffmpeg) so lines stay crisp, and captions auto-synced from word-level timings (faster-whisper). The facts shown come straight from a real tool run, not mock-ups.</p>
-        <p class="also">Design choice: no AI video clips — motion graphics are drawn in code, so nothing softens, smears or glitches. AI is used only for the voice.</p>
-        </details>
       </div>
     </article>
 
