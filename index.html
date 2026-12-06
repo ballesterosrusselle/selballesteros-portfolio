@@ -327,6 +327,8 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
             <li style="--i:2"><span class="sb-name">Learning Vault</span><span class="sb-s">live</span></li>
             <li style="--i:3"><span class="sb-name">Casa B booking suite</span><span class="sb-s">live</span></li>
             <li style="--i:4"><span class="sb-name">Estudyo event platform</span><span class="sb-s">live</span></li>
+            <li style="--i:5"><span class="sb-name">SEL AI Mission Hub</span><span class="sb-s">experimental</span></li>
+            <li style="--i:6"><span class="sb-name">Lost Money Finder</span><span class="sb-s">prototype</span></li>
           </ul>
         </div>
       </li>
@@ -519,7 +521,39 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
         </details></div>
     </article>
 
-    <p class="also" style="margin:8px 0 36px">Also in build (labelled honestly, not yet shipped): a "Vault Brain" that answers questions over my whole notes repo via Telegram, an autonomous ops agent that fixes small automation issues within hard limits, and a GPT↔Claude relay that hands work between models behind a spend cap and approval gate.</p>
+    <p class="also" style="margin:8px 0 36px">Also in build (labelled honestly, not yet shipped): a "Vault Brain" that answers questions over my whole notes repo via Telegram, and an autonomous ops agent that fixes small automation issues within hard limits.</p>
+
+    <article class="case">
+      <div>
+        <h3>SEL AI Mission Hub, two AIs sharing one task list</h3>
+        <ul class="tags"><li>Experimental · my own tooling</li><li>n8n</li><li>GPT</li><li>Claude</li><li>Telegram</li><li>GitHub</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Context</span>My own setup, built to see how far two AI assistants can share one task list without me relaying between them. Experimental, not a finished product.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>GPT and Claude take turns on a shared task list kept in a Git repo. An n8n relay checks it every 15 minutes and wakes whichever AI owns the next ready item. A Claude task works through ready items every 6 hours and has to pass the test suite before it commits. I approve on Telegram and get an evening report.</p>
+        <p class="also">Status: experimental. It runs on my own work only.</p>
+        <ol class="flow">
+          <li>Task list in Git</li><li class="hl">Relay: GPT and Claude take turns</li><li>Tests must pass</li><li>Approve on Telegram</li><li>Evening report</li>
+        </ol>
+      
+        </details></div>
+    </article>
+
+    <article class="case">
+      <div>
+        <h3>Lost Money Finder, a revenue-leak audit</h3>
+        <ul class="tags"><li>Prototype · tested on my own studio</li><li>Muse</li><li>AI agent</li></ul>
+      </div>
+      <div class="body">
+        <p><span class="label">Context</span>Built with an AI agent on Muse and run on my own studio, Estudyo Digital. Not a client engagement.</p>
+        <details class="more"><summary aria-label="Read more about this project"></summary>
+        <p><span class="label">What I built</span>It audits revenue leaks (slow replies, no follow-up, hard-to-find prices, payment confusion) from a business's own booking, messaging and website data, then shows the estimated monthly loss in pesos, ranked. Every number is an editable assumption.</p>
+        <p><span class="label">What it found</span>About ₱37,919 a month for my studio, from 369 Facebook conversations in 28 days. The opportunity counts are real; the conversion rates are labelled starter estimates.</p>
+        <p class="also">What I learned: checking the data corrected my own claim that prices were missing. They were images the booking form could not read.</p>
+      
+        </details></div>
+    </article>
 
     <article class="case">
       <div>
