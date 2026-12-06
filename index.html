@@ -539,24 +539,6 @@ html { scroll-padding-top: calc(76px + env(safe-area-inset-top, 0px)); }
 
     <article class="case">
       <div>
-        <h3>BuildHawk, a multi-agent AI employee hub</h3>
-        <ul class="tags"><li>Demo · sample data</li><li>n8n</li><li>OpenAI</li><li>Data tables</li></ul>
-      </div>
-      <div class="body">
-        <p><span class="label">Context</span>A prototype I built on my own with sample data, for a construction-tech brief. Not a deployed client system.</p>
-        <details class="more"><summary aria-label="Read more about this project"></summary>
-        <p><span class="label">Problem</span>The brief wanted three AI "employee" bots — operations, contract admin and finance — that could draft work but never act unsupervised, keep each client's data separate, and leave every money decision to a person.</p>
-        <p><span class="label">What I built</span>A multi-agent system: three bots and a human approval queue behind a private hub. Contract Admin checks a request belongs to the right client, runs a budget check, and drafts a purchase order saved as pending; Finance reviews and recommends; a person approves or rejects, and every action is written to an audit log. Client separation is enforced on every record, and approval and bank actions are gated so a bot can draft but never approve or pay.</p>
-        <p class="also">What I learned: a language model repeats whatever framing the data hands it, so the figures are computed in code and the model is forbidden to infer. It drafts; a human decides.</p>
-        <ol class="flow">
-          <li>Request</li><li class="hl">Client check</li><li>Budget check in code</li><li>Draft PO, pending</li><li>Human approval</li><li>Audit log</li>
-        </ol>
-      
-        </details></div>
-    </article>
-
-    <article class="case">
-      <div>
         <h3>Operation Ross, an airline-themed event platform</h3>
         <ul class="tags"><li>Personal · my studio</li><li>Web app</li><li>n8n</li><li>Email automation</li></ul>
       </div>
